@@ -64,8 +64,8 @@ export default function FAQ() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           {/* Eyebrow Badge - Centered directly above the headline */}
           <div className="flex justify-center mb-3 sm:mb-4">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-indigo-950/60 border border-[#E0E7FF]/90 dark:border-indigo-900/60 select-none hover:scale-105 transition-transform duration-200 shadow-2xs">
-              <span className="text-[12px] sm:text-[12.5px] font-semibold text-[#4F46E5] dark:text-indigo-300 tracking-tight">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full pappa-tag pappa-tone-sky select-none hover:scale-105 transition-transform duration-200 shadow-2xs">
+              <span className="text-[12px] sm:text-[12.5px] font-semibold tracking-tight">
                 FAQs
               </span>
             </div>
@@ -204,7 +204,7 @@ export default function FAQ() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 text-center">
               {/* Highlight 1: Secure & Reliable */}
               <div className="flex flex-col items-center sm:border-r sm:border-indigo-100/80 dark:sm:border-slate-800 px-2 sm:px-4">
-                <div className="w-11 h-11 rounded-full bg-[#EEF2FF] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 flex items-center justify-center mb-3 shadow-2xs">
+                <div className="w-11 h-11 rounded-full pappa-tone-indigo flex items-center justify-center mb-3 shadow-2xs">
                   <ShieldCheck className="w-5 h-5" strokeWidth={2.2} />
                 </div>
                 <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
@@ -217,7 +217,7 @@ export default function FAQ() {
 
               {/* Highlight 2: Quick to Set Up */}
               <div className="flex flex-col items-center sm:border-r sm:border-indigo-100/80 dark:sm:border-slate-800 px-2 sm:px-4">
-                <div className="w-11 h-11 rounded-full bg-[#EEF2FF] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 flex items-center justify-center mb-3 shadow-2xs">
+                <div className="w-11 h-11 rounded-full pappa-tone-mint flex items-center justify-center mb-3 shadow-2xs">
                   <Zap className="w-5 h-5" strokeWidth={2.2} />
                 </div>
                 <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
@@ -230,7 +230,7 @@ export default function FAQ() {
 
               {/* Highlight 3: Dedicated Support */}
               <div className="flex flex-col items-center px-2 sm:px-4">
-                <div className="w-11 h-11 rounded-full bg-[#EEF2FF] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 flex items-center justify-center mb-3 shadow-2xs">
+                <div className="w-11 h-11 rounded-full pappa-tone-peach flex items-center justify-center mb-3 shadow-2xs">
                   <Headphones className="w-5 h-5" strokeWidth={2.2} />
                 </div>
                 <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">

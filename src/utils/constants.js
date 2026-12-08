@@ -15,7 +15,7 @@ export const CONTACT_INFO = {
   SALES_EMAIL: 'sales@pappa.ai',
 };
 
-export const LOGIN_URL = 'https://admin.pappa.ai';
+export const LOGIN_URL = 'https://qa.admin.pappa.ai/login';
 
 /** Mobile app store pages. */
 export const APP_STORE_URL = 'https://apps.apple.com/in/app/pappa-ai/id6670167038';

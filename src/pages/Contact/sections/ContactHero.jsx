@@ -5,9 +5,9 @@ import Badge from '../../../components/common/Badge';
 import { CONTACT_CONFIG } from '../../../data/contact';
 
 const HIGHLIGHTS = [
-  { icon: MessageCircle, title: 'Get Answers', text: 'Quick support for your queries' },
-  { icon: CalendarDays, title: 'Book a Demo', text: 'See Pappa.ai in action' },
-  { icon: School, title: 'Find the Right Fit', text: 'How it works for your institution' },
+  { icon: MessageCircle, title: 'Get Answers', text: 'Quick support for your questions', tone: 'pappa-tone-indigo' },
+  { icon: CalendarDays, title: 'Book a Demo', text: 'See Pappa.ai in action', tone: 'pappa-tone-peach' },
+  { icon: School, title: 'Find the Right Fit', text: 'How it works for your institution', tone: 'pappa-tone-mint' },
 ];
 
 const EMPTY = { name: '', email: '', subject: '', message: '' };
@@ -70,7 +70,7 @@ export default function ContactHero() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:gap-x-14 lg:gap-y-6 xl:gap-x-20">
           {/* Intro */}
           <div className="lg:col-start-1 lg:row-start-1">
-            <Badge variant="brand" icon={Mail} className="mb-4">
+            <Badge variant="pink" icon={Mail} className="mb-4">
               Contact Us
             </Badge>
             <h1
@@ -222,7 +222,8 @@ export default function ContactHero() {
             <img
               src="/images/contact/contact-school.webp"
               alt="Illustration of a school building with trees"
-              loading="lazy"
+              width={745}
+              height={270}
               className="block w-full max-w-[520px] select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_24%,#000_76%,transparent_100%),linear-gradient(to_right,transparent_0%,#000_10%,#000_90%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
               // Same proportions as the dark card so both themes line up with the form.
               style={{ height: 'auto', aspectRatio: '700 / 208', objectFit: 'cover' }}
@@ -231,7 +232,9 @@ export default function ContactHero() {
             {/* Dark: twilight school illustration softly blended into the dark background */}
             <div className="hidden dark:block">
             <img
-              src="/images/contact/contact-school-dark.jpg"
+              src="/images/contact/contact-school-dark.webp"
+              width={1376}
+              height={768}
               alt="Twilight illustration of a school building with warm lit windows and trees"
               loading="lazy"
               className="block w-full max-w-[520px] select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_24%,#000_76%,transparent_100%),linear-gradient(to_right,transparent_0%,#000_10%,#000_90%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
@@ -240,12 +243,12 @@ export default function ContactHero() {
             </div>
 
             <ul className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-0">
-              {HIGHLIGHTS.map(({ icon: Icon, title, text }, i) => (
+              {HIGHLIGHTS.map(({ icon: Icon, title, text, tone }, i) => (
                 <li
                   key={title}
                   className={`flex items-start gap-3 sm:px-4 ${i === 0 ? 'sm:pl-0' : 'sm:border-l sm:border-[#DDD6FE] dark:sm:border-slate-700'}`}
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EDE9FE] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400">
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tone}`}>
                     <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">

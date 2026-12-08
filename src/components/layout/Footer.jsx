@@ -1,32 +1,32 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Layers, Users, Shield } from 'lucide-react';
+import { MapPin, Phone, Shield } from 'lucide-react';
 
+// Footer columns: contact details, the office address and the legal pages.
+// Each line is a site link (to), an outside link (href: phone / email) or plain text.
 const COLUMNS = [
   {
-    title: 'Product',
-    icon: Layers,
-    links: [
-      { label: 'Features', to: '/features' },
-      { label: 'How It Works', to: '/how-it-works' },
-      { label: 'FAQ', to: '/faq' },
+    title: 'Contact',
+    icon: Phone,
+    tone: 'pappa-tone-indigo',
+    lines: [
+      { label: '+1 (978) 472-2177', href: 'tel:+19784722177' },
+      { label: 'admin@maitsys.com', href: 'mailto:admin@maitsys.com' },
     ],
   },
   {
-    title: 'Company',
-    icon: Users,
-    links: [
-      { label: 'About Us', to: '/about' },
-      { label: 'Contact Us', to: '/contact' },
-    ],
+    title: 'Address',
+    icon: MapPin,
+    tone: 'pappa-tone-mint',
+    address: ['36 Charter Rd,', 'Acton, MA 01720,', 'United States'],
   },
   {
     title: 'Legal',
     icon: Shield,
-    links: [
-      { label: 'Security', to: '/contact#security' },
-      { label: 'Privacy Policy', to: '/contact#privacy' },
-      { label: 'Terms & Conditions', to: '/contact#terms' },
+    tone: 'pappa-tone-peach',
+    lines: [
+      { label: 'Privacy Policy', to: '/privacy-policy' },
+      { label: 'Terms & Conditions', to: '/terms-and-conditions' },
     ],
   },
 ];
@@ -35,8 +35,7 @@ const COLUMNS = [
 function LogoMark({ height }) {
   return (
     <picture className="shrink-0">
-      <source type="image/webp" srcSet="/images/logo/pappa-logo-mark.webp" />
-      <img src="/images/logo/pappa-logo-mark.png" alt="" className="block w-auto drop-shadow-sm" style={{ height }} />
+      <img src="/images/logo/pappa-logo-mark.webp" alt="" width={144} height={192} loading="lazy" decoding="async" className="block w-auto drop-shadow-sm" style={{ height }} />
     </picture>
   );
 }
@@ -44,9 +43,9 @@ function LogoMark({ height }) {
 /**
  * Site footer.
  *
- * Brand block, a vertical divider and three link columns, then a divider and the
+ * Brand block, a vertical divider and three columns (Contact, Address, Legal), then the
  * copyright line. A faded photo of a school sits behind the bottom-right corner and
- * fades out towards the left and top, so it never competes with the text:
+ * fades out toward the left and top, so it never competes with the text:
  *   light: daytime photo on #F9F7FE    dark: dimmed dusk version on #0B0F19
  */
 export default function Footer() {
@@ -61,10 +60,10 @@ export default function Footer() {
         className="pointer-events-none select-none absolute bottom-0 right-0 -z-10 w-[170%] sm:w-[85%] lg:w-[62%] max-w-[1100px] [mask-image:linear-gradient(to_right,transparent_0%,transparent_12%,#000_45%),linear-gradient(to_bottom,transparent_0%,#000_35%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
       >
         <div className="dark:hidden">
-          <img src="/images/footer/footer-building-light.webp" alt="" loading="lazy" className="block w-full" style={{ height: 'auto' }} />
+          <img src="/images/footer/footer-building-light.webp" alt="" width={1312} height={294} loading="lazy" className="block w-full" style={{ height: 'auto' }} />
         </div>
         <div className="hidden dark:block">
-          <img src="/images/footer/footer-building-dark.webp" alt="" loading="lazy" className="block w-full" style={{ height: 'auto' }} />
+          <img src="/images/footer/footer-building-dark.webp" alt="" width={1312} height={294} loading="lazy" className="block w-full" style={{ height: 'auto' }} />
         </div>
       </div>
 
@@ -78,7 +77,7 @@ export default function Footer() {
               className="inline-flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#0B0F19]"
             >
               <LogoMark height="52px" />
-              {/* Wordmark in one colour: black in light theme, white in dark. */}
+              {/* Wordmark in one color: black in light theme, white in dark. */}
               <span className="text-[24px] sm:text-[26px] font-extrabold tracking-tight leading-none text-[#0F172A] dark:text-white">
                 Pappa.ai
               </span>
@@ -87,9 +86,6 @@ export default function Footer() {
             <p className="mt-4 text-[15px] sm:text-base font-bold tracking-tight leading-snug text-[#0F172A] dark:text-slate-100 max-w-lg">
               A connected platform for smarter school management.
             </p>
-            <svg className="mt-1.5 h-1.5 w-20 text-[#4F46E5] dark:text-indigo-400" viewBox="0 0 100 8" fill="none" aria-hidden="true">
-              <path d="M2 6C30 1 70 1 98 6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-            </svg>
 
             <p className="mt-2.5 text-sm leading-relaxed text-[#475569] dark:text-slate-400 max-w-xs [text-wrap:pretty]">
               Bringing students, teachers, parents and administrators together.
@@ -102,27 +98,38 @@ export default function Footer() {
           </div>
 
           {/* Link columns */}
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:col-span-6">
-            {COLUMNS.map(({ title, icon: Icon, links }) => (
+          <nav aria-label="Contact and legal" className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:col-span-6">
+            {COLUMNS.map(({ title, icon: Icon, lines, address, tone }) => (
               <div key={title}>
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EDE9FE] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400">
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tone}`}>
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <h3 className="text-[15px] font-bold text-[#0F172A] dark:text-white">{title}</h3>
                 </div>
-                <ul className="mt-3 space-y-2 sm:pl-1">
-                  {links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        to={link.to}
-                        className="text-[14px] text-[#475569] dark:text-slate-400 hover:text-[#4F46E5] dark:hover:text-indigo-400 transition-colors duration-200 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                {address ? (
+                  <address className="mt-3 text-[14px] not-italic leading-relaxed text-[#475569] sm:pl-1 dark:text-slate-400">
+                    {address.map((line) => (
+                      <span key={line} className="block">{line}</span>
+                    ))}
+                  </address>
+                ) : (
+                  <ul className="mt-3 space-y-2 sm:pl-1">
+                    {lines.map((line) => (
+                      <li key={line.label}>
+                        {line.to ? (
+                          <Link to={line.to} className="text-[14px] text-[#475569] dark:text-slate-400 hover:text-[#4F46E5] dark:hover:text-indigo-400 transition-colors duration-200 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+                            {line.label}
+                          </Link>
+                        ) : (
+                          <a href={line.href} className="text-[14px] text-[#475569] dark:text-slate-400 hover:text-[#4F46E5] dark:hover:text-indigo-400 transition-colors duration-200 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] break-words">
+                            {line.label}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </nav>

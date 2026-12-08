@@ -1,12 +1,57 @@
 # Netlify settings for the Pappa.ai website (Vite + React).
+# Netlify compresses text files (HTML, JS, CSS, SVG, JSON) with Brotli or Gzip
+# automatically, so no compression setting is needed here.
 
 [build]
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  # Node 22: required by @vitejs/plugin-react (20.19+ / 22.12+) and sharp (20.9+).
+  NODE_VERSION = "22"
+
 # The site uses client-side routing (React Router), so every path
 # (/about, /features, a refresh on /contact, ...) must serve index.html.
+# Existing files (images, scripts) are always served first.
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+# --- Caching -----------------------------------------------------------------
+
+# Built JS/CSS/fonts have a content hash in their file name, so a new deploy
+# always gets new names: safe to cache for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Images, icons, badges and videos keep their names between deploys, so they are
+# cached for a week (then re-checked). When replacing one of these files with
+# different content, give it a new file name so visitors get it straight away.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/app-store/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# The page itself must always be fresh so a new deploy shows up immediately.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

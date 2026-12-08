@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
   <meta charset="UTF-8" />
@@ -24,23 +24,6 @@
   <meta name="twitter:description"
     content="Pappa.ai brings the everyday running of schools, academies, training centers, and community programs into one place for admins, teachers, and families." />
   <meta name="twitter:image" content="/favicon.svg" />
-
-  <!-- Theme Flash Prevention -->
-  <script>
-    (function () {
-      try {
-        var stored = localStorage.getItem('pappa-theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (stored === 'dark' || (!stored && prefersDark)) {
-          document.documentElement.classList.add('dark');
-          document.documentElement.style.colorScheme = 'dark';
-        } else {
-          document.documentElement.classList.remove('dark');
-          document.documentElement.style.colorScheme = 'light';
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 
 <body class="bg-background text-text-body font-sans antialiased min-h-screen">

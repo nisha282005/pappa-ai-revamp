@@ -38,7 +38,7 @@ export const FAQ_DATA = {
       id: 'prod-1',
       icon: 'Layers',
       question: "Can Pappa.ai be customized to our school's grading system and calendar?",
-      answer: 'Yes. Pappa.ai supports custom academic terms, grading systems (percentage, GPA, letter grades, rubric-based), term examinations, and bespoke assessment schedules.',
+      answer: 'Yes. Pappa.ai supports custom academic terms, grading systems (percentage, GPA, letter grades, rubric-based), term exams, and custom assessment schedules.',
     },
     {
       id: 'prod-2',

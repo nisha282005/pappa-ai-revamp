@@ -17,7 +17,15 @@ export default function Badge({
     success: 'bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#047857] dark:text-emerald-300',
     warning: 'bg-[#FFFBEB] dark:bg-amber-950/60 text-[#B45309] dark:text-amber-300',
     purple: 'bg-[#FAF5FF] dark:bg-purple-950/60 text-[#7E22CE] dark:text-purple-300',
-    brand: 'bg-[#EEF2FF] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300',
+    // Neutral tag (see .pappa-tag in design-system.css).
+    brand: 'pappa-tag',
+    // Colored tags: pastel fill with a darker text of the same color (see .pappa-tone-*).
+    indigo: 'pappa-tag pappa-tone-indigo',
+    mint: 'pappa-tag pappa-tone-mint',
+    peach: 'pappa-tag pappa-tone-peach',
+    pink: 'pappa-tag pappa-tone-pink',
+    sky: 'pappa-tag pappa-tone-sky',
+    lilac: 'pappa-tag pappa-tone-purple',
   };
 
   return (

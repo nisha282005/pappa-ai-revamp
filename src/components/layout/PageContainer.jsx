@@ -13,7 +13,7 @@ export default function PageContainer({ children }) {
   useSEO();
 
   return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-[#0B0F19] text-[#334155] dark:text-[#CBD5E1] font-sans w-full overflow-x-hidden relative transition-colors duration-200">
+    <div className="flex flex-col min-h-screen bg-white dark:bg-[#0B0F19] text-[#334155] dark:text-[#CBD5E1] font-sans w-full overflow-x-clip relative transition-colors duration-200">
       {/* Keyboard Accessibility: Skip to Main Content */}
       <a
         href="#main-content"
@@ -23,7 +23,7 @@ export default function PageContainer({ children }) {
       </a>
 
       <Navbar />
-      <main id="main-content" tabIndex="-1" className="flex-1 w-full overflow-x-hidden outline-none">
+      <main id="main-content" tabIndex="-1" className="flex-1 w-full overflow-x-clip outline-none">
         {children}
       </main>
       <Footer />

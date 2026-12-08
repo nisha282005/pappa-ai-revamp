@@ -1,186 +1,99 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Laptop } from 'lucide-react';
-import SectionWrapper from '../../../components/layout/SectionWrapper';
+import Container from '../../../components/common/Container';
+import { TONES } from '../../../utils/tones';
 import { LOGIN_URL, APP_STORE_URL, PLAY_STORE_URL } from '../../../utils/constants';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 
 /**
- * AccessAnywhere (OnEveryScreen) Section
+ * Home, section 04: "Your institution, wherever you are." (Access Anywhere)
  *
- * Implements the redesigned Pappa.ai multi-platform experience closely matching the reference:
- * - Two-column responsive layout:
- *   - Left: Realistic laptop with Pappa.ai web dashboard + freestanding smartphone
- *     with Pappa.ai parent app, natural shadows, and subtle lavender curved backdrop
- *   - Right: "Access Anywhere" eyebrow, bold heading with indigo highlight,
- *     clear description, and single-row CTAs (Login to Web + vertical divider + official App Store & Google Play badges)
- * - Motion:
- *   - Gentle floating animation on device mockup
- *   - Ambient pulsing on background lavender curve
- *   - Scroll-triggered smooth fade-up on text
- *   - Micro-interaction lifts on CTAs
- *   - Full respect for user reduced-motion preferences
+ * A full-width rounded panel (same width as the section above) on a three-color gradient. Text
+ * and platform actions on the left; the Pappa.ai laptop + phone image on the right drifts with
+ * scroll. On hover the panel grows slightly and the devices zoom in. Motion is reduced on phones
+ * and removed for prefers-reduced-motion.
  */
 export default function OnEveryScreen() {
-  const shouldReduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion();
+  const isPhone = useMediaQuery('(max-width: 767.98px)');
+  const animate = !reduceMotion && !isPhone;
+
+  const panelRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: panelRef, offset: ['start end', 'end start'] });
+  const deviceY = useTransform(scrollYProgress, [0, 1], [35, -35]);
+
+  const reveal = (delay = 0) =>
+    reduceMotion
+      ? {}
+      : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.3 }, transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] } };
 
   return (
-    <SectionWrapper
+    <section
       id="access-anywhere"
-      background="default"
-      className="relative overflow-hidden bg-white dark:bg-[#0B0F19] select-none py-16 sm:py-20 md:py-24 lg:py-28 transition-colors duration-200"
+      aria-labelledby="access-anywhere-heading"
+      className="relative w-full bg-white px-3 pb-5 pt-5 font-sans transition-colors duration-200 sm:px-5 sm:pb-6 sm:pt-6 lg:px-8 lg:pb-8 lg:pt-8 dark:bg-[#0B0F19]"
     >
-      {/* Background Ambient Lavender Curve / Organic Glow */}
-      <motion.div
-        animate={
-          shouldReduceMotion
-            ? {}
-            : {
-              scale: [1, 1.05, 1],
-              opacity: [0.65, 0.85, 0.65],
-            }
-        }
-        transition={{
-          duration: 7,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="absolute left-[-5%] sm:left-[2%] lg:left-[5%] top-1/2 -translate-y-1/2 w-[340px] sm:w-[460px] md:w-[540px] lg:w-[580px] h-[340px] sm:h-[460px] md:h-[540px] lg:h-[580px] rounded-full bg-gradient-to-tr from-[#EEF2FF]/80 via-[#EDE9FE]/60 to-indigo-50/40 dark:from-indigo-950/40 dark:via-purple-950/30 dark:to-indigo-950/20 blur-3xl pointer-events-none -z-10"
-        aria-hidden="true"
-      />
+      <div
+        ref={panelRef}
+        className="group relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#E8F3FF_0%,#F1EEFF_50%,#E9FAF4_100%)] py-8 ring-1 ring-[#E4E2F5] transition-[scale,box-shadow] duration-500 ease-out hover:scale-[1.01] hover:shadow-[0_30px_60px_-36px_rgba(79,70,229,0.45)] motion-reduce:hover:scale-100 sm:rounded-[36px] sm:py-10 lg:py-12 dark:bg-[linear-gradient(120deg,#0C1A2E_0%,#14163A_50%,#0C2620_100%)] dark:ring-slate-800"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(167,150,255,0.35),rgba(167,150,255,0))]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(110,231,183,0.22),rgba(110,231,183,0))]" />
+      <Container>
+          <div className="relative mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10">
+            {/* Text */}
+            <m.div className="relative z-10 max-w-xl" {...reveal()}>
+              <p className={`mb-3 inline-flex rounded-full px-4 py-1.5 text-[12.5px] font-bold shadow-sm ${TONES.teal.chip}`}>
+                Access Anywhere
+              </p>
+              <h2 id="access-anywhere-heading" className="text-[30px] font-extrabold leading-[1.12] tracking-tight text-[#171936] [text-wrap:balance] dark:text-white sm:text-[36px] lg:text-[40px]">
+                Your institution,{' '}
+                <span className="text-[#4F46E5] dark:text-indigo-400">wherever you are.</span>
+              </h2>
+              <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#62677A] [text-wrap:pretty] dark:text-slate-300 sm:text-[17px]">
+                Access Pappa.ai seamlessly across web and mobile. Manage your school from your desktop or stay connected on the go with our mobile app.
+              </p>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-14 items-center w-full relative z-10">
-        {/* =========================================================================
-            LEFT COLUMN: REALISTIC LAPTOP & SMARTPHONE PRODUCT MOCKUP
-            ========================================================================= */}
-        <div className="lg:col-span-6 xl:col-span-7 relative flex items-center justify-center lg:justify-start order-2 lg:order-1">
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 30 }}
-            whileInView={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-[540px] sm:max-w-[580px] lg:max-w-none flex items-center justify-center lg:justify-start"
-          >
-            {/* Gentle Floating Device Composition */}
-            <motion.div
-              animate={
-                shouldReduceMotion
-                  ? {}
-                  : {
-                    y: [0, -7, 0],
-                  }
-              }
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              whileHover={shouldReduceMotion ? {} : { scale: 1.015, y: -9 }}
-              className="relative w-full transition-transform duration-300"
-            >
-              <picture className="w-full h-auto block select-none">
-                <source
-                  type="image/webp"
-                  srcSet="/images/on-every-screen/pappa-devices-full.webp 1x, /images/on-every-screen/pappa-devices-full@2x.webp 2x"
-                />
-                <source
-                  type="image/png"
-                  srcSet="/images/on-every-screen/pappa-devices-full.png 1x, /images/on-every-screen/pappa-devices-full@2x.png 2x"
-                />
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <a
+                  href={LOGIN_URL}
+                  aria-label="Log in to Pappa.ai Web Dashboard"
+                  className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#4F46E5] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(79,70,229,0.8)] transition-all hover:scale-[1.02] hover:bg-[#4338CA] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4F46E5]/30 active:scale-[0.98]"
+                >
+                  <Laptop className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                  Log In to Web
+                </a>
+                <span className="hidden h-7 w-px bg-slate-300 dark:bg-slate-700 sm:block" aria-hidden="true" />
+                <div className="flex shrink-0 items-center gap-3">
+                  <a href={PLAY_STORE_URL} aria-label="Get Pappa.ai on Google Play" className="inline-block rounded-[7px] transition-transform hover:scale-[1.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+                    <img src="/app-store/google-play-badge.svg" alt="Get it on Google Play" width={135} height={40} className="block h-11 w-auto select-none" />
+                  </a>
+                  <a href={APP_STORE_URL} aria-label="Download Pappa.ai on the App Store" className="inline-block rounded-[7px] transition-transform hover:scale-[1.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+                    <img src="/app-store/app-store-badge.svg" alt="Download on the App Store" width={120} height={40} className="block h-11 w-auto select-none" />
+                  </a>
+                </div>
+              </div>
+            </m.div>
+
+            {/* Devices */}
+            <m.div className="relative mx-auto flex w-full max-w-[520px] items-center justify-center" {...reveal(0.1)}>
+              <m.div className="relative w-full" style={animate ? { y: deviceY } : undefined}>
                 <img
-                  src="/images/on-every-screen/pappa-devices-full.png"
-                  alt="Pappa.ai web dashboard on laptop and mobile application on smartphone"
-                  className="w-full h-auto object-contain max-h-[360px] sm:max-h-[440px] md:max-h-[500px] lg:max-h-[540px] select-none pointer-events-none drop-shadow-[0_16px_40px_rgba(79,70,229,0.08)]"
+                  src="/images/on-every-screen/pappa-devices-black.webp"
+                  width={1376}
+                  height={768}
+                  alt="Pappa.ai on laptop and smartphone"
                   loading="lazy"
                   decoding="async"
+                  className="pointer-events-none block w-full select-none object-contain drop-shadow-[0_30px_50px_rgba(79,70,229,0.22)] transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:group-hover:scale-100"
+                  style={{ height: 'auto' }}
                 />
-              </picture>
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* =========================================================================
-            RIGHT COLUMN: TEXT CONTENT & PLATFORM-SPECIFIC CTA BUTTONS
-            ========================================================================= */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
-          whileInView={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-6 xl:col-span-5 flex flex-col justify-center text-left order-1 lg:order-2"
-        >
-          {/* Eyebrow: Access Anywhere */}
-          <div className="font-sans text-[12.5px] sm:text-[13.5px] font-bold text-[#4F46E5] dark:text-indigo-400 mb-2.5 sm:mb-3.5">
-            Access Anywhere
+              </m.div>
+            </m.div>
           </div>
-
-          {/* Heading */}
-          <h2 className="font-sans font-bold text-[#0F172A] dark:text-white tracking-tight leading-[1.14] text-[34px] sm:text-[42px] md:text-[48px] lg:text-[52px] xl:text-[56px] [text-wrap:balance]">
-            Your institution,{' '}
-            <span className="block text-[#4F46E5] dark:text-indigo-400 mt-1 sm:mt-1.5">
-              wherever you are.
-            </span>
-          </h2>
-
-          {/* Description */}
-          <p className="mt-4 sm:mt-5 font-sans text-[16px] sm:text-[17px] md:text-[18px] lg:text-[19px] text-[#475569] dark:text-slate-300 leading-relaxed max-w-xl [text-wrap:pretty]">
-            Access Pappa.ai seamlessly across web and mobile. Manage your school from your desktop or stay connected on the go with our mobile app.
-          </p>
-
-          {/* Platform Actions Row: Web Login + Divider + Store Badges */}
-          <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
-            {/* 1. Web: Login to Web (Primary Indigo Button) */}
-            <a
-              href={LOGIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-[10px] sm:rounded-[12px] bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white font-semibold text-[14px] sm:text-[15px] shadow-xs hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2 shrink-0"
-              aria-label="Login to Pappa.ai Web Dashboard (opens in new tab)"
-            >
-              <Laptop className="w-4 h-4 sm:w-4.5 sm:h-4.5" strokeWidth={2.3} aria-hidden="true" />
-              <span>Login to Web</span>
-            </a>
-
-            {/* Subtle Vertical Divider */}
-            <div
-              className="hidden sm:block h-7 w-[1px] bg-slate-300 dark:bg-slate-700 mx-0.5"
-              aria-hidden="true"
-            />
-
-            {/* 2. iOS & Android Store Badges Group */}
-            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-              {/* Apple App Store Badge */}
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Download Pappa.ai on the App Store (opens in new tab)"
-                className="inline-block transition-transform hover:scale-[1.04] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-[7px] shrink-0"
-              >
-                <img
-                  src="/app-store/app-store-badge.svg"
-                  alt="Download on the App Store"
-                  className="h-10 sm:h-11 w-auto block select-none"
-                />
-              </a>
-
-              {/* Google Play Store Badge */}
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get Pappa.ai on Google Play (opens in new tab)"
-                className="inline-block transition-transform hover:scale-[1.04] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-[7px] shrink-0"
-              >
-                <img
-                  src="/app-store/google-play-badge.svg"
-                  alt="Get it on Google Play"
-                  className="h-10 sm:h-11 w-auto block select-none"
-                />
-              </a>
-            </div>
-          </div>
-        </motion.div>
+      </Container>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }

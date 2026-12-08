@@ -135,3 +135,12 @@
     transform: none !important;
   }
 }
+/* Gentle floating for small decorative illustrations (Home benefit cards).
+   Desktop only, and off for visitors who prefer reduced motion. */
+@keyframes pappaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .pappa-float { animation: pappaFloat 6s ease-in-out infinite; }
+}

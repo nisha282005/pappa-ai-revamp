@@ -516,3 +516,106 @@ html.dark,
     padding-top: calc(var(--hero-gap-mobile) + 1px);
   }
 }
+
+/* ==========================================================================
+   Tags and labels: neutral colors.
+   Brand indigo is kept for the focused areas: buttons, links, highlighted
+   words and active states. Tags, eyebrow pills and small labels use these
+   neutral styles instead, so the page isn't all one color.
+   ========================================================================== */
+.pappa-tag {
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+}
+.dark .pappa-tag {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #CBD5E1;
+}
+/* Small dot inside a tag */
+.pappa-tag-dot { background-color: #94A3B8; }
+.dark .pappa-tag-dot { background-color: #64748B; }
+/* Round icon inside a tag */
+.pappa-tag-icon { background-color: #334155; color: #fff; }
+.dark .pappa-tag-icon { background-color: #475569; color: #fff; }
+/* Text-only eyebrow label above a heading */
+.pappa-label { color: #475569; }
+.dark .pappa-label { color: #94A3B8; }
+
+/* ==========================================================================
+   Color system: supporting palette
+   - Indigo #4F46E5 stays the color for buttons, links and interactive states.
+   - Sections alternate light neutral and pastel-tinted backgrounds (.pappa-bg-*).
+   - Tags, icon boxes and small accents use pastel tones (.pappa-tone-*): a pastel
+     fill with a darker text/icon color of the same hue (contrast 4.5:1 or more).
+   - Feature cards can use a soft pastel surface (.pappa-card-*).
+   - Deep navy (.pappa-bg-navy) is for a few important sections (security, trust).
+   Every class has a dark-theme version.
+   ========================================================================== */
+
+/* Section backgrounds */
+.pappa-bg-white    { background-color: #FFFFFF; }
+.pappa-bg-cool     { background-color: #F8F9FC; }
+.pappa-bg-lavender { background-color: #F1F0FF; }
+.pappa-bg-mint     { background-color: #F4F7F5; }
+.pappa-bg-cream    { background-color: #FFF7ED; }
+.pappa-bg-rose     { background-color: #FDF2F5; }
+.pappa-bg-sky      { background-color: #E0F2FE; }
+.pappa-bg-navy     { background-color: #25234A; }
+.dark .pappa-bg-white    { background-color: #0B0F19; }
+.dark .pappa-bg-cool     { background-color: #0E1220; }
+.dark .pappa-bg-lavender { background-color: #12122A; }
+.dark .pappa-bg-mint     { background-color: #0C1613; }
+.dark .pappa-bg-cream    { background-color: #17120B; }
+.dark .pappa-bg-rose     { background-color: #190F14; }
+.dark .pappa-bg-sky      { background-color: #0A1622; }
+.dark .pappa-bg-navy     { background-color: #191735; }
+
+/* Pastel tones for tags, icon boxes and small elements (fill + same-hue text) */
+.pappa-tone-indigo { background-color: #E8EAFE; color: #4338CA; border-color: #D3D7FC; }
+.pappa-tone-mint   { background-color: #DDF4E7; color: #166534; border-color: #C3EBD4; }
+.pappa-tone-peach  { background-color: #FFF0D9; color: #9A3412; border-color: #FBDDB4; }
+.pappa-tone-pink   { background-color: #FCE4EC; color: #9D174D; border-color: #F7CADA; }
+.pappa-tone-sky    { background-color: #E0F2FE; color: #075985; border-color: #C3E5FB; }
+.pappa-tone-purple { background-color: #F3E8FF; color: #6B21A8; border-color: #E5D2FD; }
+.dark .pappa-tone-indigo { background-color: rgba(99, 102, 241, 0.18); color: #C7D2FE; border-color: rgba(129, 140, 248, 0.3); }
+.dark .pappa-tone-mint   { background-color: rgba(34, 197, 94, 0.15);  color: #86EFAC; border-color: rgba(74, 222, 128, 0.25); }
+.dark .pappa-tone-peach  { background-color: rgba(251, 146, 60, 0.15); color: #FDBA74; border-color: rgba(251, 146, 60, 0.28); }
+.dark .pappa-tone-pink   { background-color: rgba(236, 72, 153, 0.15); color: #F9A8D4; border-color: rgba(244, 114, 182, 0.28); }
+.dark .pappa-tone-sky    { background-color: rgba(14, 165, 233, 0.15); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.28); }
+.dark .pappa-tone-purple { background-color: rgba(168, 85, 247, 0.16); color: #D8B4FE; border-color: rgba(192, 132, 252, 0.28); }
+
+/* Soft pastel card surfaces (text stays navy/charcoal) */
+.pappa-card-lavender { background-color: #F7F6FF; border-color: #E9E7FD; }
+.pappa-card-mint     { background-color: #F3F8F5; border-color: #E0EDE5; }
+.pappa-card-cream    { background-color: #FFF8EF; border-color: #F8E8D2; }
+.pappa-card-rose     { background-color: #FEF5F7; border-color: #F8E1E8; }
+.pappa-card-sky      { background-color: #F1F8FE; border-color: #DCEEFB; }
+.dark .pappa-card-lavender { background-color: #15152E; border-color: #26254A; }
+.dark .pappa-card-mint     { background-color: #0F1A16; border-color: #1C2E26; }
+.dark .pappa-card-cream    { background-color: #1A140D; border-color: #2E2416; }
+.dark .pappa-card-rose     { background-color: #1C1117; border-color: #331E28; }
+.dark .pappa-card-sky      { background-color: #0D1A26; border-color: #1A3044; }
+
+/* Round icon inside a toned tag: filled with the tag's text color, icon in white (dark: navy). */
+.pappa-tag-icon-tone { background-color: currentColor; }
+.pappa-tag-icon-tone svg { color: #FFFFFF; }
+.dark .pappa-tag-icon-tone svg { color: #0B0F19; }
+
+/* A dot inside a toned tag takes the tag's color. */
+[class*="pappa-tone-"] .pappa-tag-dot { background-color: currentColor; }
+
+/* Colored text for small labels above headings (same darker shades as the tags). */
+.pappa-ink-indigo { color: #4338CA; }
+.pappa-ink-mint   { color: #166534; }
+.pappa-ink-peach  { color: #9A3412; }
+.pappa-ink-pink   { color: #9D174D; }
+.pappa-ink-sky    { color: #075985; }
+.pappa-ink-purple { color: #6B21A8; }
+.dark .pappa-ink-indigo { color: #A5B4FC; }
+.dark .pappa-ink-mint   { color: #86EFAC; }
+.dark .pappa-ink-peach  { color: #FDBA74; }
+.dark .pappa-ink-pink   { color: #F9A8D4; }
+.dark .pappa-ink-sky    { color: #7DD3FC; }
+.dark .pappa-ink-purple { color: #D8B4FE; }

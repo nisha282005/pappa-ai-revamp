@@ -25,3 +25,6 @@ dist-ssr
 
 # Scratch crops and test images (not part of the site)
 scratch/
+
+# Local backup of removed unused assets (also recoverable from Git history)
+asset-backup/

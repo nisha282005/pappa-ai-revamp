@@ -1,18 +1,34 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { m, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { Check, Sparkles } from 'lucide-react';
 import Container from '../../../components/common/Container';
+import StepScene from './StepScenes';
 
 /**
  * How It Works - 4 Steps Interactive Section
  *
- * Two columns: the step's picture on the left and a vertical timeline on the
+ * Two columns: the step's motion graphic on the left and a vertical timeline on the
  * right. Hovering a step (or tapping / focusing it) selects it: its circle
  * fills, earlier steps show as completed and the connector line fills up to it.
+ *
+ * The steps also move on by themselves every 7 seconds (01 -> 04, then back to 01) while the
+ * section is on screen. Choosing a step restarts the 7 seconds; pointing at the step list or
+ * moving through it with the keyboard pauses it. Reduced motion: no auto-advance.
  */
+const AUTO_ADVANCE_MS = 7000;
+const STEP_COUNT = 4;
 export default function FourStepsFlow() {
   const [activeStep, setActiveStep] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { amount: 0.3 });
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (shouldReduceMotion || paused || !inView) return undefined;
+    const t = setTimeout(() => setActiveStep((prev) => (prev + 1) % STEP_COUNT), AUTO_ADVANCE_MS);
+    return () => clearTimeout(t);
+  }, [activeStep, paused, inView, shouldReduceMotion]);
 
   const steps = [
     {
@@ -45,14 +61,14 @@ export default function FourStepsFlow() {
       description:
         'Access important school updates, activities and information anytime, anywhere.',
       image: '/images/features/how-it-works-anywhere.webp',
-      alt: 'The same school dashboard on a laptop, tablet and phone, labelled Access Anywhere',
+      alt: 'The same school dashboard on a laptop, tablet and phone, labeled Access Anywhere',
     },
   ];
 
-  const current = steps[activeStep];
 
   return (
     <section
+      ref={sectionRef}
       id="how-it-works-steps"
       aria-labelledby="how-it-works-heading"
       className="pappa-hero-after-spacer relative w-full bg-white dark:bg-[#0B0F19] font-sans pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-14 overflow-hidden select-none transition-colors duration-200"
@@ -63,8 +79,8 @@ export default function FourStepsFlow() {
             ========================================================================= */}
         <div className="max-w-2xl mx-auto text-center mb-6 sm:mb-8 lg:mb-10">
           {/* Small Badge: "How It Works" */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDE9FE]/80 dark:bg-indigo-950/60 border border-[#DDD6FE] dark:border-indigo-800/80 text-[#4F46E5] dark:text-indigo-300 text-xs font-semibold mb-2.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#4F46E5] dark:text-indigo-400" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full pappa-tag pappa-tone-peach text-xs font-semibold mb-2.5">
+            <Sparkles className="w-3.5 h-3.5 opacity-70" />
             <span>How It Works</span>
           </div>
 
@@ -97,25 +113,21 @@ export default function FourStepsFlow() {
                 aria-hidden="true"
               />
 
-              {/* Picture: no frame or border, full column width, soft drop shadow.
-                  The box keeps a fixed 3:2 ratio so the layout doesn't jump between
-                  steps; each image is fitted inside it at its own proportions, with
-                  rounded corners on the image itself. */}
+              {/* Motion graphic for the selected step (see StepScenes). No frame or border,
+                  soft drop shadow. The box keeps a fixed 3:2 ratio so the layout doesn't jump
+                  between steps; switching steps crossfades between scenes. */}
               <div className="relative flex w-full aspect-[3/2] items-center justify-center">
                 <AnimatePresence mode="wait">
-                  <motion.img
-                    key={current.image}
-                    src={current.image}
-                    alt={current.alt}
+                  <m.div
+                    key={activeStep}
+                    className="h-full w-full"
                     initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.02 }}
                     transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="rounded-2xl select-none pointer-events-none [filter:drop-shadow(0_24px_40px_rgba(79,70,229,0.18))_drop-shadow(0_6px_12px_rgba(15,23,42,0.06))] dark:[filter:drop-shadow(0_24px_48px_rgba(0,0,0,0.55))]"
-                    // Inline so the global img reset can't override: fit inside the box at natural ratio.
-                    style={{ maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto' }}
-                    loading="eager"
-                  />
+                  >
+                    <StepScene step={activeStep} />
+                  </m.div>
                 </AnimatePresence>
               </div>
             </div>
@@ -124,11 +136,17 @@ export default function FourStepsFlow() {
           {/* ---------------------------------------------------------------------
               RIGHT COLUMN: STEP TIMELINE
               Each row draws its own connector from the bottom of its circle to the
-              next circle, so the line always runs exactly through the circle centres.
+              next circle, so the line always runs exactly through the circle centers.
               Hovering a step fills its circle; earlier steps show as completed.
               --------------------------------------------------------------------- */}
           <div className="lg:col-span-6 order-2">
-            <ol className="relative">
+            <ol
+              className="relative"
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
+              onPointerLeave={() => setPaused(false)}
+              onFocus={(e) => e.target.matches(':focus-visible') && setPaused(true)}
+              onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setPaused(false)}
+            >
               {steps.map((step, index) => {
                 const isActive = activeStep === index;
                 const isDone = index < activeStep;
@@ -136,7 +154,7 @@ export default function FourStepsFlow() {
 
                 return (
                   <li key={step.number} className={`relative ${isLast ? '' : 'pb-7 sm:pb-8'}`}>
-                    {/* Connector to the next step (centred under the 40px circle) */}
+                    {/* Connector to the next step (centered under the 40px circle) */}
                     {!isLast && (
                       <span
                         aria-hidden="true"
@@ -174,7 +192,7 @@ export default function FourStepsFlow() {
                         {isDone ? <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" /> : step.number}
                       </span>
 
-                      {/* Title + description (title's first line is centred on the circle) */}
+                      {/* Title + description (title's first line is centered on the circle) */}
                       <span className="min-w-0 flex-1 pt-2">
                         <span
                           className={`block text-base sm:text-lg font-bold leading-6 transition-colors duration-200 ${

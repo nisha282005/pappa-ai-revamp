@@ -7,7 +7,7 @@ export default function FeaturesIntro() {
     <section
       id="features-hero"
       aria-labelledby="features-hero-heading"
-      className="pappa-hero-after-spacer relative w-full bg-white dark:bg-[#0B0F19] pt-8 sm:pt-10 md:pt-12 pb-3 sm:pb-4 overflow-hidden select-none font-sans transition-colors duration-200"
+      className="pappa-hero-after-spacer relative w-full bg-white dark:bg-[#0B0F19] pt-6 sm:pt-8 md:pt-10 pb-2 sm:pb-3 overflow-hidden select-none font-sans transition-colors duration-200"
     >
       {/* Subtle Ambient Lavender Background Glow */}
       <div
@@ -17,9 +17,9 @@ export default function FeaturesIntro() {
 
       <Container className="relative z-10 text-center">
         {/* Title Case Eyebrow Badge */}
-        <div className="animate-hero-fade-up inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-indigo-950/60 border border-[#E0E7FF]/80 dark:border-indigo-900/60 mb-3 sm:mb-4 shadow-2xs hover:scale-105 transition-transform duration-200">
-          <LayoutGrid className="w-3.5 h-3.5 text-[#4F46E5] dark:text-indigo-400" aria-hidden="true" />
-          <span className="text-[12px] sm:text-[12.5px] font-semibold text-[#4F46E5] dark:text-indigo-300 tracking-tight">
+        <div className="animate-hero-fade-up inline-flex items-center gap-2 px-3.5 py-1 rounded-full pappa-tag pappa-tone-pink mb-3 sm:mb-4 shadow-2xs hover:scale-105 transition-transform duration-200">
+          <LayoutGrid className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+          <span className="text-[12px] sm:text-[12.5px] font-semibold tracking-tight">
             Platform Features
           </span>
         </div>
@@ -27,10 +27,10 @@ export default function FeaturesIntro() {
         {/* Main Headline */}
         <h1
           id="features-hero-heading"
-          className="animate-hero-fade-up animation-delay-100 font-sans text-[30px] sm:text-[38px] md:text-[44px] lg:text-[48px] font-bold leading-[1.18] tracking-tight text-[#0F172A] dark:text-white max-w-4xl mx-auto"
+          className="animate-hero-fade-up animation-delay-100 font-sans text-[30px] sm:text-[38px] md:text-[44px] lg:text-[38px] xl:text-[46px] font-bold leading-[1.18] tracking-tight text-[#0F172A] dark:text-white max-w-4xl mx-auto lg:max-w-none lg:whitespace-nowrap"
         >
           Everything Your Institution Needs,
-          <span className="block text-[#4F46E5] dark:text-indigo-400 mt-1 sm:mt-1.5">in One Place</span>
+          {' '}<span className="block text-[#4F46E5] dark:text-indigo-400 mt-1 sm:mt-1.5 lg:mt-0 lg:inline">in One Place</span>
         </h1>
 
         {/* Subtitle / Description */}

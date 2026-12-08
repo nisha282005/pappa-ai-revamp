@@ -1,31 +1,28 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CreditCard,
-  Users,
-  Layers,
-  ShieldCheck,
-  Headphones,
-  ChevronDown,
-  HelpCircle,
-  Zap,
   ArrowRight,
+  Bell,
+  ChevronDown,
+  Headphones,
+  HelpCircle,
+  Info,
+  Layers,
+  School,
+  ShieldCheck,
+  Smartphone,
+  UserCheck,
+  Users,
+  Zap,
 } from 'lucide-react';
 import Container from '../../components/common/Container';
-import { FAQ_CATEGORIES, FAQ_DATA } from '../../data/faq';
+import { FAQS } from '../../data/faq';
+
+const ICONS = { Bell, Info, Layers, School, ShieldCheck, Smartphone, UserCheck, Users };
 
 export default function FAQ() {
-  const [activeTab, setActiveTab] = useState('General');
-  // Default all questions to CLOSED as requested
+  // All questions start closed; one opens at a time.
   const [openId, setOpenId] = useState(null);
-
-  const questions = FAQ_DATA[activeTab] || [];
-
-  const handleTabChange = (tab) => {
-    setActiveTab(tab);
-    // Keep questions closed by default when switching category
-    setOpenId(null);
-  };
 
   const toggleQuestion = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -35,20 +32,8 @@ export default function FAQ() {
     const iconClass = `w-4.5 h-4.5 sm:w-5 sm:h-5 transition-colors duration-200 ${
       isOpen ? 'text-[#4F46E5] dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 group-hover:text-[#4F46E5] dark:group-hover:text-indigo-300'
     }`;
-    switch (iconName) {
-      case 'CreditCard':
-        return <CreditCard className={iconClass} strokeWidth={2} />;
-      case 'Users':
-        return <Users className={iconClass} strokeWidth={2} />;
-      case 'Layers':
-        return <Layers className={iconClass} strokeWidth={2} />;
-      case 'ShieldCheck':
-        return <ShieldCheck className={iconClass} strokeWidth={2} />;
-      case 'Headphones':
-        return <Headphones className={iconClass} strokeWidth={2} />;
-      default:
-        return <HelpCircle className={iconClass} strokeWidth={2} />;
-    }
+    const Icon = ICONS[iconName] || HelpCircle;
+    return <Icon className={iconClass} strokeWidth={2} />;
   };
 
   return (
@@ -82,31 +67,9 @@ export default function FAQ() {
           </p>
         </div>
 
-        {/* Functional Category Filter Tabs */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap mb-8 sm:mb-10 max-w-xl mx-auto">
-          {FAQ_CATEGORIES.map((tab) => {
-            const isActive = activeTab === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => handleTabChange(tab)}
-                className={`px-5 sm:px-6 py-2 rounded-full text-[13.5px] sm:text-[14px] font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] ${
-                  isActive
-                    ? 'bg-[#4F46E5] dark:bg-indigo-600 text-white shadow-xs scale-[1.02]'
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-700 hover:border-indigo-200 dark:hover:border-indigo-500/50 hover:text-[#4F46E5] dark:hover:text-indigo-300 active:bg-slate-50 dark:active:bg-slate-700'
-                }`}
-                aria-pressed={isActive}
-              >
-                {tab}
-              </button>
-            );
-          })}
-        </div>
-
         {/* Expandable Accordion FAQ Cards (Default Closed) */}
         <div className="space-y-3 sm:space-y-3.5 max-w-3xl mx-auto">
-          {questions.map((item) => {
+          {FAQS.map((item) => {
             const isOpen = openId === item.id;
             return (
               <div
@@ -190,7 +153,7 @@ export default function FAQ() {
 
             <Link
               to="/contact"
-              className="group inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold text-[13.5px] shadow-sm hover:shadow-md transition-all active:scale-95 shrink-0 w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl pappa-cta text-white font-semibold text-[13.5px] shadow-sm hover:shadow-md transition-all active:scale-95 shrink-0 w-full sm:w-auto"
             >
               <span>Contact Support</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

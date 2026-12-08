@@ -141,9 +141,9 @@ export default function SchoolDayBenefits() {
           onPointerLeave={() => setPaused(false)}
           onFocus={(e) => e.target.matches(':focus-visible') && setPaused(true)}
           onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setPaused(false)}
-          className="mt-5 sm:mt-6 mx-auto max-w-5xl pappa-glass rounded-[22px] bg-[#F8F9FC]/80 dark:bg-[#111827] p-2 sm:p-2.5 shadow-[0_14px_38px_-26px_rgba(15,23,42,0.18)] dark:shadow-none"
+          className="mt-5 sm:mt-6 mx-auto max-w-5xl"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 lg:gap-10 items-stretch">
             {/* Left: 4 compact interactive pillar tabs */}
             <div
               role="tablist"
@@ -168,7 +168,7 @@ export default function SchoolDayBenefits() {
                     className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-2 text-left transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] ${
                       isActive
                         ? `bg-white dark:bg-[#1E293B] border ${t.border} shadow-[0_6px_20px_-10px_rgba(15,23,42,0.2)] dark:shadow-none`
-                        : 'bg-transparent border border-transparent hover:bg-white/80 dark:hover:bg-slate-800/60 hover:border-slate-300'
+                        : 'bg-transparent border border-transparent hover:bg-[#F7F7FF] dark:hover:bg-slate-800/60 hover:border-slate-300'
                     }`}
                   >
                     {/* Primary indigo icon badge on active/hover */}

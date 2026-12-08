@@ -162,9 +162,9 @@ export default function ConnectedPlatform() {
       id="connected-platform"
       ref={sectionRef}
       aria-labelledby="connected-platform-heading"
-      className="relative w-full bg-white px-3 py-2 font-sans sm:px-5 lg:px-8 dark:bg-[#0B0F19]"
+      className="relative w-full bg-[#F2F1FF] font-sans dark:bg-[#111530]"
     >
-      <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#F6F5FF_0%,#E4E2FF_100%)] py-6 sm:rounded-[36px] sm:py-8 lg:py-9 dark:bg-[linear-gradient(180deg,#0E1220_0%,#1B1B45_100%)]">
+      <div className="relative mx-auto max-w-[1440px] overflow-hidden py-8 sm:py-10 lg:py-12">
 
       <Container className="relative">
         <m.div className="mx-auto max-w-3xl text-center lg:max-w-6xl" {...reveal()}>
@@ -313,7 +313,7 @@ export default function ConnectedPlatform() {
           <m.div className="flex justify-center sm:justify-start sm:pl-10 lg:grow lg:items-end" {...reveal(0.2)}>
             <Link
               to="/features"
-              className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#5048E5] px-6 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(80,72,229,0.8)] transition-all duration-200 hover:bg-[#4840CF] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#5048E5]/30"
+              className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full pappa-cta px-6 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(80,72,229,0.8)] transition-all duration-200 hover:bg-[#4840CF] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#5048E5]/30"
             >
               Explore All Features
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />

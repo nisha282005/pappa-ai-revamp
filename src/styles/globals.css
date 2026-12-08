@@ -136,3 +136,13 @@ object {
     .pappa-glass, .pappa-glass-hover:hover { transition: none; transform: none; }
   }
 }
+
+/* CTA buttons: brand linear gradient (#5048E5 -> #736CFF); a deeper version of it on hover.
+   Unlayered so it sits above any solid hover:bg-* colour left on a button. */
+.pappa-cta {
+  background-color: #5048E5;
+  background-image: linear-gradient(90deg, #5048E5 0%, #736CFF 100%);
+}
+.pappa-cta:hover {
+  background-image: linear-gradient(90deg, #3C36AD 0%, #5048E5 100%);
+}

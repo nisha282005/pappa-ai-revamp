@@ -80,8 +80,8 @@ export default function FeaturesDemo() {
               </p>
 
               <Link
-                to="/contact"
-                className="group/btn mt-5 mb-7 inline-flex lg:mb-0 min-h-[44px] items-center gap-2.5 rounded-full bg-[#5048E5] px-6 text-[14.5px] font-bold text-white shadow-[0_14px_28px_-12px_rgba(80,72,229,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4840CF] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#5048E5]/30 sm:min-h-[46px] sm:text-[15px]"
+                to="/contact?subject=demo"
+                className="group/btn mt-5 mb-7 inline-flex lg:mb-0 min-h-[44px] items-center gap-2.5 rounded-full pappa-cta px-6 text-[14.5px] font-bold text-white shadow-[0_14px_28px_-12px_rgba(80,72,229,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4840CF] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#5048E5]/30 sm:min-h-[46px] sm:text-[15px]"
               >
                 Book a Demo
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" aria-hidden="true" />

@@ -124,7 +124,7 @@ export default function Navbar() {
               {/* Contact Us Button (desktop; on mobile it sits inside the dropdown menu) */}
               <Link
                 to="/contact"
-                className="hidden md:inline-flex items-center justify-center px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white pappa-btn-text text-[13.5px] sm:text-[14px] min-h-[40px] shadow-xs hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2"
+                className="hidden md:inline-flex items-center justify-center px-4 py-1.5 sm:px-5 sm:py-2 rounded-full pappa-cta text-white pappa-btn-text text-[13.5px] sm:text-[14px] min-h-[40px] shadow-xs hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2"
               >
                 Contact Us
               </Link>
@@ -184,7 +184,7 @@ export default function Navbar() {
               <div className="pt-4 mt-3 border-t border-[#E5E7EB] dark:border-slate-800">
                 <Link
                   to="/contact"
-                  className="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white pappa-btn-text shadow-xs transition-all min-h-[44px]"
+                  className="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-full pappa-cta text-white pappa-btn-text shadow-xs transition-all min-h-[44px]"
                   onClick={close}
                 >
                   Contact Us

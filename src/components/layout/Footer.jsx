@@ -1,14 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Shield } from 'lucide-react';
 
 // Footer columns: contact details, the office address and the legal pages.
 // Each line is a site link (to), an outside link (href: phone / email) or plain text.
 const COLUMNS = [
   {
     title: 'Contact',
-    icon: Phone,
-    tone: 'pappa-tone-indigo',
     lines: [
       { label: '+1 (978) 472-2177', href: 'tel:+19784722177' },
       { label: 'admin@maitsys.com', href: 'mailto:admin@maitsys.com' },
@@ -16,14 +13,10 @@ const COLUMNS = [
   },
   {
     title: 'Address',
-    icon: MapPin,
-    tone: 'pappa-tone-mint',
     address: ['36 Charter Rd,', 'Acton, MA 01720,', 'United States'],
   },
   {
     title: 'Legal',
-    icon: Shield,
-    tone: 'pappa-tone-peach',
     lines: [
       { label: 'Privacy Policy', to: '/privacy-policy' },
       { label: 'Terms & Conditions', to: '/terms-and-conditions' },
@@ -99,22 +92,17 @@ export default function Footer() {
 
           {/* Link columns */}
           <nav aria-label="Contact and legal" className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:col-span-6">
-            {COLUMNS.map(({ title, icon: Icon, lines, address, tone }) => (
+            {COLUMNS.map(({ title, lines, address }) => (
               <div key={title}>
-                <div className="flex items-center gap-2.5">
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tone}`}>
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <h3 className="text-[15px] font-bold text-[#0F172A] dark:text-white">{title}</h3>
-                </div>
+                <h3 className="text-[15px] font-bold text-[#0F172A] dark:text-white">{title}</h3>
                 {address ? (
-                  <address className="mt-3 text-[14px] not-italic leading-relaxed text-[#475569] sm:pl-1 dark:text-slate-400">
+                  <address className="mt-3 text-[14px] not-italic leading-relaxed text-[#475569] dark:text-slate-400">
                     {address.map((line) => (
                       <span key={line} className="block">{line}</span>
                     ))}
                   </address>
                 ) : (
-                  <ul className="mt-3 space-y-2 sm:pl-1">
+                  <ul className="mt-3 space-y-2">
                     {lines.map((line) => (
                       <li key={line.label}>
                         {line.to ? (

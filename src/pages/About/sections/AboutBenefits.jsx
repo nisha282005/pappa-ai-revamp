@@ -40,7 +40,7 @@ export default function AboutBenefits() {
             <Reveal key={title} delay={0.05 * i} className="h-full">
               <div
                 role="listitem"
-                className="group flex h-full flex-col rounded-[20px] border border-[#E4E2FF] bg-[#F2F1FF] p-5 shadow-[0_18px_36px_-22px_rgba(60,54,173,0.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_44px_-22px_rgba(60,54,173,0.6)] sm:p-6 dark:border-indigo-500/25 dark:bg-[linear-gradient(135deg,#1B1B45_0%,#26206A_100%)]"
+                className="group flex h-full flex-col rounded-[20px] border border-[#E4E2FF] bg-[#F2F1FF] p-5 shadow-[0_2px_8px_rgba(60,54,173,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_2px_12px_rgba(60,54,173,0.14)] sm:p-6 dark:border-indigo-500/25 dark:bg-[linear-gradient(135deg,#1B1B45_0%,#26206A_100%)]"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-white text-[#5048E5] shadow-[0_6px_14px_-8px_rgba(60,54,173,0.5)] transition-transform duration-300 group-hover:scale-110 dark:bg-indigo-500/20 dark:text-[#ACA8F8]">

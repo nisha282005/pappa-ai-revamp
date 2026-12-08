@@ -12,8 +12,8 @@ import { ArrowRight } from 'lucide-react';
  *   10s    The film holds on its last frame (no loop).
  *
  * The film plays once, the copy appears, and it then holds on its last frame. It plays again from
- * the start every time the Home page is opened (including coming back to it or reloading), and when
- * the visitor scrolls the hero out of view and back again (it pauses while out of view).
+ * the start each time the Home page is opened: a new visit, a reload, or coming back from another
+ * page. Scrolling down and back up within Home does not replay it.
  *
  * Desktop pointers get a gentle 3D tilt/parallax on the film. Phones (under 768px) get a 9:16
  * cut of the film (school-gate-916.mp4, center crop at 720x1280), filling the screen.
@@ -48,8 +48,6 @@ export default function Hero() {
   const finePointer = useMedia('(hover: hover) and (pointer: fine)');
   const videoRef = useRef(null);
   const sectionRef = useRef(null);
-  const [run, setRun] = useState(0); // bumps to replay the film when the hero comes back into view
-  const awayRef = useRef(false);
   // Reduced motion: show the last frame and the copy at once, without playing the film.
   const [skipIntro] = useState(() => reduce);
   const [revealed, setRevealed] = useState(skipIntro);
@@ -99,32 +97,7 @@ export default function Hero() {
     return () => {
       cancelled = true;
     };
-  }, [reduce, skipIntro, narrow, run]);
-
-  // Replay on return: once the hero has mostly left the screen it counts as "away" (a film still
-  // running is paused); when at least half of it is back in view, the film and copy start over.
-  useEffect(() => {
-    if (reduce || skipIntro) return undefined;
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio < 0.15) {
-          if (!awayRef.current) {
-            awayRef.current = true;
-            videoRef.current?.pause();
-          }
-        } else if (entry.intersectionRatio >= 0.5 && awayRef.current) {
-          awayRef.current = false;
-          setRevealed(false);
-          setRun((n) => n + 1);
-        }
-      },
-      { threshold: [0, 0.15, 0.5] }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [reduce, skipIntro]);
+  }, [reduce, skipIntro, narrow]);
 
   const onTimeUpdate = (e) => {
     if (!revealed && e.currentTarget.currentTime >= REVEAL_AT) setRevealed(true);
@@ -177,7 +150,6 @@ export default function Hero() {
           style={{ inset: '-2%', ...(tilt ? { rotateX, rotateY, x: shiftX, y: shiftY, transformStyle: 'preserve-3d' } : {}) }}
         >
           <m.div
-            key={run}
             className="h-full w-full"
             initial={reduce ? false : { scale: 1, filter: skipIntro ? 'blur(1px)' : 'blur(0px)' }}
             animate={{ scale: reduce ? 1.02 : 1.05, filter: revealed ? 'blur(1px)' : 'blur(0px)' }}
@@ -287,7 +259,7 @@ export default function Hero() {
                 type="button"
                 onClick={scrollToNext}
                 tabIndex={revealed ? 0 : -1}
-                className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#5048E5] px-7 text-[15px] font-bold text-white shadow-[0_14px_30px_-10px_rgba(80,72,229,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3C36AD] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#C8C5FF] sm:min-h-[50px] sm:px-8 sm:text-[16px]"
+                className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full pappa-cta px-7 text-[15px] font-bold text-white shadow-[0_14px_30px_-10px_rgba(80,72,229,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3C36AD] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#C8C5FF] sm:min-h-[50px] sm:px-8 sm:text-[16px]"
               >
                 Get Started
                 <ArrowRight className="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />

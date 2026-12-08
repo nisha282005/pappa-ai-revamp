@@ -37,7 +37,7 @@ const TILT = 14; // degrees the side cards turn toward the middle (large screens
 
 const CARD_BASE = 'flex w-full flex-col rounded-[22px] p-5 sm:p-6 dark:bg-[#161B26]';
 const CARD_FEATURED =
-  'bg-[linear-gradient(165deg,#FFFFFF_0%,#FBF0FF_45%,#F1ECFF_100%)] shadow-[0_30px_54px_-30px_rgba(124,58,237,0.5),0_10px_22px_-14px_rgba(23,25,54,0.12)] ring-1 ring-white/80';
+  'bg-white shadow-[0_30px_54px_-30px_rgba(124,58,237,0.5),0_10px_22px_-14px_rgba(23,25,54,0.12)] ring-1 ring-[#E4E2FF]';
 const CARD_SIDE = 'bg-white shadow-[0_24px_44px_-30px_rgba(79,70,229,0.4),0_8px_18px_-14px_rgba(23,25,54,0.12)] ring-1 ring-[#EEEDFB]';
 
 function Avatar({ src, Icon }) {

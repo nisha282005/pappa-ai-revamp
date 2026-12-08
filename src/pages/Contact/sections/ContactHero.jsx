@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Mail, MessageCircle, CalendarDays, School, ChevronDown, ArrowRight, CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Mail, MessageCircle, CalendarDays, School, ArrowRight, CheckCircle2 } from 'lucide-react';
 import Container from '../../../components/common/Container';
 import Badge from '../../../components/common/Badge';
 import { CONTACT_CONFIG } from '../../../data/contact';
@@ -14,7 +15,7 @@ const EMPTY = { name: '', email: '', subject: '', message: '' };
 
 const LABEL = 'block text-sm font-semibold text-[#0F172A] dark:text-white mb-1.5';
 const FIELD =
-  'w-full rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-[#0B0F19] px-4 text-[15px] text-[#0F172A] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 hover:border-[#CBD5E1] dark:hover:border-slate-600 focus:border-[#4F46E5] dark:focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-[#4F46E5]/15 dark:focus:ring-indigo-500/20 transition-colors duration-200';
+  'w-full rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-[#0B0F19] px-4 text-[15px] text-[#0F172A] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 hover:border-[#CBD5E1] dark:hover:border-slate-600 focus:border-[#4F46E5] dark:focus:border-indigo-400 focus:outline-none transition-colors duration-200';
 
 function Required() {
   return (
@@ -32,11 +33,21 @@ function Required() {
  * Required fields use the browser's built-in validation (a small native prompt),
  * so no error text is added to the layout.
  *
+ * A link can pre-select the subject with ?subject=<key> (see CONTACT_CONFIG.subjectKeys); for
+ * example Book a Demo opens /contact?subject=demo with "Schedule a Demo" chosen.
+ *
  * Note: there is no backend yet. Submitting shows the success state, but the
  * message is not sent anywhere.
  */
 export default function ContactHero() {
-  const [form, setForm] = useState(EMPTY);
+  const [params] = useSearchParams();
+  const presetSubject = CONTACT_CONFIG.subjectKeys[params.get('subject')] || '';
+  const [form, setForm] = useState(() => ({ ...EMPTY, subject: presetSubject }));
+
+  // Arriving from another link while already on this page: pick up the new subject.
+  useEffect(() => {
+    if (presetSubject) setForm((f) => ({ ...f, subject: presetSubject }));
+  }, [presetSubject]);
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(null);
 
@@ -53,7 +64,7 @@ export default function ContactHero() {
   };
 
   const reset = () => {
-    setForm(EMPTY);
+    setForm({ ...EMPTY, subject: presetSubject });
     setSent(null);
   };
 
@@ -155,31 +166,16 @@ export default function ContactHero() {
                         Subject
                         <Required />
                       </label>
-                      <div className="relative">
-                        <select
-                          id="contact-subject"
-                          name="subject"
-                          required
-                          value={form.subject}
-                          onChange={onChange}
-                          className={`${FIELD} h-11 appearance-none pr-11 cursor-pointer ${
-                            form.subject ? '' : 'text-[#94A3B8]! dark:text-slate-500!'
-                          }`}
-                        >
-                          <option value="" disabled>
-                            Select a subject
-                          </option>
-                          {CONTACT_CONFIG.inquiryTypes.map((t) => (
-                            <option key={t} value={t} className="text-[#0F172A] dark:text-white">
-                              {t}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown
-                          className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#475569] dark:text-slate-400"
-                          aria-hidden="true"
-                        />
-                      </div>
+                      <input
+                        id="contact-subject"
+                        name="subject"
+                        type="text"
+                        placeholder="Enter a subject"
+                        required
+                        value={form.subject}
+                        onChange={onChange}
+                        className={`${FIELD} h-11`}
+                      />
                     </div>
 
                     <div>
@@ -202,7 +198,7 @@ export default function ContactHero() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="group mt-1 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#4F46E5] text-base font-semibold text-white shadow-[0_12px_24px_-10px_rgba(79,70,229,0.7)] hover:bg-[#4338CA] active:bg-[#3730A3] disabled:opacity-70 disabled:cursor-wait transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4F46E5]/30"
+                      className="group mt-1 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl pappa-cta text-base font-semibold text-white shadow-[0_12px_24px_-10px_rgba(79,70,229,0.7)] hover:bg-[#4338CA] active:bg-[#3730A3] disabled:opacity-70 disabled:cursor-wait transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4F46E5]/30"
                     >
                       {submitting ? 'Sending…' : 'Send Message'}
                       {!submitting && <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}

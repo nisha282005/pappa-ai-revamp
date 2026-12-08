@@ -90,7 +90,7 @@ function Moment({ m: { id, tone, tag, title, challenge, solution, alt }, last })
         <m.h2
           {...slide('right', 0.12)}
           id={`${id}-heading`}
-          className="mt-4 text-[26px] font-extrabold leading-[1.16] tracking-tight text-[#171936] [text-wrap:balance] sm:text-[30px] lg:whitespace-nowrap lg:text-[25px] xl:text-[30px] 2xl:text-[32px] dark:text-white"
+          className="mt-4 whitespace-nowrap text-[min(26px,calc((100vw-32px)*0.048))] font-extrabold leading-[1.16] tracking-tight text-[#171936] [text-wrap:balance] sm:text-[min(30px,calc((100vw-64px)*0.048))] lg:whitespace-nowrap lg:text-[25px] xl:text-[30px] 2xl:text-[32px] dark:text-white"
         >
           {title}
         </m.h2>

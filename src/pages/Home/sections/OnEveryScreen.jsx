@@ -9,7 +9,7 @@ import { useMediaQuery } from '../../../hooks/useMediaQuery';
 /**
  * Home, section 04: "Your institution, wherever you are." (Access Anywhere)
  *
- * A full-width rounded panel (same width as the section above) on a three-color gradient. Text
+ * A full-width rounded panel (same width as the section above) on a two-color gradient (light blue to lavender). Text
  * and platform actions on the left; the Pappa.ai laptop + phone image on the right drifts with
  * scroll. On hover the panel grows slightly and the devices zoom in. Motion is reduced on phones
  * and removed for prefers-reduced-motion.
@@ -36,12 +36,11 @@ export default function OnEveryScreen() {
     >
       <div
         ref={panelRef}
-        className="group relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#E8F3FF_0%,#F1EEFF_50%,#E9FAF4_100%)] py-8 ring-1 ring-[#E4E2F5] transition-[scale,box-shadow] duration-500 ease-out hover:scale-[1.01] hover:shadow-[0_30px_60px_-36px_rgba(79,70,229,0.45)] motion-reduce:hover:scale-100 sm:rounded-[36px] sm:py-10 lg:py-12 dark:bg-[linear-gradient(120deg,#0C1A2E_0%,#14163A_50%,#0C2620_100%)] dark:ring-slate-800"
+        className="group relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#E8F3FF_0%,#EEEBFF_100%)] py-8 ring-1 ring-[#E4E2F5] transition-[scale,box-shadow] duration-500 ease-out hover:scale-[1.01] hover:shadow-[0_30px_60px_-36px_rgba(79,70,229,0.45)] motion-reduce:hover:scale-100 sm:rounded-[36px] sm:py-10 lg:py-12 dark:bg-[linear-gradient(120deg,#0C1A2E_0%,#14163A_100%)] dark:ring-slate-800"
       >
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(167,150,255,0.35),rgba(167,150,255,0))]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(110,231,183,0.22),rgba(110,231,183,0))]" />
-      <Container>
-          <div className="relative mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10">
+      <Container className="lg:!px-12 xl:!px-14">
+          <div className="relative mx-auto grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10">
             {/* Text */}
             <m.div className="relative z-10 max-w-xl" {...reveal()}>
               <p className={`mb-3 inline-flex rounded-full px-4 py-1.5 text-[12.5px] font-bold shadow-sm ${TONES.teal.chip}`}>
@@ -59,7 +58,7 @@ export default function OnEveryScreen() {
                 <a
                   href={LOGIN_URL}
                   aria-label="Log in to Pappa.ai Web Dashboard"
-                  className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#4F46E5] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(79,70,229,0.8)] transition-all hover:scale-[1.02] hover:bg-[#4338CA] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4F46E5]/30 active:scale-[0.98]"
+                  className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-xl pappa-cta px-6 py-3 text-[15px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(79,70,229,0.8)] transition-all hover:scale-[1.02] hover:bg-[#4338CA] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4F46E5]/30 active:scale-[0.98]"
                 >
                   <Laptop className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
                   Log In to Web

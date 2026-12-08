@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 /**
- * Home hero: the school-gate film (3D render, 10s, Gemini mark removed in the encode).
+ * Home hero: the school-entrance film (3D render, 1920x1080, 10s: school-entrance-1080.mp4).
  *
  *   0s     The closed gate; the camera slowly pushes in.
  *   ~3s    The gate opens and the school community walks toward the viewer.
@@ -15,8 +15,9 @@ import { ArrowRight } from 'lucide-react';
  * the start each time the Home page is opened: a new visit, a reload, or coming back from another
  * page. Scrolling down and back up within Home does not replay it.
  *
- * Desktop pointers get a gentle 3D tilt/parallax on the film. Phones (under 768px) get a 9:16
- * cut of the film (school-gate-916.mp4, center crop at 720x1280), filling the screen.
+ * The film never moves with the pointer (no tilt or parallax). Phones (under 768px) and portrait tablets get their own
+ * vertical film (school-entrance-916.mp4, 1080x1920), filling the screen. The film is shown sharp: no blur or zoom on top of it.
+ * The previous film (school-gate-*) is backed up outside the repo.
  * Reduced motion (or blocked autoplay): the final frame with the copy, no playback.
  * Earlier versions kept: HeroClassic.jsx, Hero3D.jsx; the image-layer gate story is in git history.
  */
@@ -44,40 +45,22 @@ function useMedia(query) {
 
 export default function Hero() {
   const reduce = !!useReducedMotion();
-  const narrow = useMedia('(max-width: 767px)');
-  const finePointer = useMedia('(hover: hover) and (pointer: fine)');
+  // Phones, and tablets held upright, get the vertical film.
+  const narrow = useMedia('(max-width: 767px), (orientation: portrait) and (max-width: 1199px)');
   const videoRef = useRef(null);
   const sectionRef = useRef(null);
   // Reduced motion: show the last frame and the copy at once, without playing the film.
   const [skipIntro] = useState(() => reduce);
   const [revealed, setRevealed] = useState(skipIntro);
   const [still, setStill] = useState(skipIntro); // show the last frame instead of the film
-
-  // Pointer parallax: the film tilts a little toward the cursor (desktop only).
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const sx = useSpring(px, { stiffness: 60, damping: 18 });
-  const sy = useSpring(py, { stiffness: 60, damping: 18 });
-  const rotateY = useTransform(sx, [-1, 1], [-2.2, 2.2]);
-  const rotateX = useTransform(sy, [-1, 1], [1.6, -1.6]);
-  const shiftX = useTransform(sx, [-1, 1], ['-1%', '1%']);
-  const shiftY = useTransform(sy, [-1, 1], ['-0.8%', '0.8%']);
-  const tilt = finePointer && !reduce && !narrow;
-
-  const onPointerMove = (e) => {
-    if (!tilt) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    px.set(((e.clientX - r.left) / r.width) * 2 - 1);
-    py.set(((e.clientY - r.top) / r.height) * 2 - 1);
-  };
-  const onPointerLeave = () => {
-    px.set(0);
-    py.set(0);
-  };
+  // Set once the film has played: it then never starts again until the page is opened anew.
+  const playedRef = useRef(skipIntro);
 
   // Start the film; if autoplay is refused, fall back to the final frame with the copy.
   useEffect(() => {
-    if (reduce || skipIntro) {
+    // Reduced motion, or the film already played (e.g. the screen was resized or rotated
+    // afterwards): hold the last frame instead of playing again.
+    if (reduce || skipIntro || playedRef.current) {
       setStill(true);
       setRevealed(true);
       return undefined;
@@ -100,7 +83,10 @@ export default function Hero() {
   }, [reduce, skipIntro, narrow]);
 
   const onTimeUpdate = (e) => {
-    if (!revealed && e.currentTarget.currentTime >= REVEAL_AT) setRevealed(true);
+    if (e.currentTarget.currentTime >= REVEAL_AT) {
+      playedRef.current = true;
+      if (!revealed) setRevealed(true);
+    }
   };
 
   const up = (delay, extra = {}) =>
@@ -123,7 +109,6 @@ export default function Hero() {
       <style>{`
         .pappa-hero-box { container-type: size; }
         .pappa-hero-h1 { font-size: clamp(40px, 6cqw, 88px); }
-        .pappa-hero-eyebrow { font-size: clamp(12.5px, 1.05cqw, 15px); }
         .pappa-sheen {
           background-image: linear-gradient(100deg, #C8C5FF 0%, #FFFFFF 35%, #FFF3D6 47%, #FFFFFF 59%, #FFE5B0 100%);
           background-size: 260% 100%;
@@ -140,28 +125,13 @@ export default function Hero() {
 
       <div
         className="pappa-hero-box relative w-full overflow-hidden h-[100svh] min-h-[560px] lg:min-h-[640px]"
-        style={{ perspective: '1400px' }}
-        onPointerMove={onPointerMove}
-        onPointerLeave={onPointerLeave}
       >
-        {/* The film: slow camera push-in, plus a pointer tilt for depth */}
-        <m.div
-          className="absolute"
-          style={{ inset: '-2%', ...(tilt ? { rotateX, rotateY, x: shiftX, y: shiftY, transformStyle: 'preserve-3d' } : {}) }}
-        >
-          <m.div
-            className="h-full w-full"
-            initial={reduce ? false : { scale: 1, filter: skipIntro ? 'blur(1px)' : 'blur(0px)' }}
-            animate={{ scale: reduce ? 1.02 : 1.05, filter: revealed ? 'blur(1px)' : 'blur(0px)' }}
-            transition={{
-              scale: { duration: reduce ? 0 : 10, ease: [0.25, 0, 0.25, 1] },
-              filter: { duration: reduce || skipIntro ? 0 : 1.1, ease: 'easeInOut' },
-            }}
-            style={{ transformOrigin: '50% 45%' }}
-          >
+        {/* The film (its own camera push-in). It stays still under the pointer: no tilt or parallax. */}
+        <div className="absolute inset-0">
+          <div className="h-full w-full">
             {still ? (
               <img
-                src={`${SRC}${narrow ? 'school-gate-916-last.webp' : 'school-gate-last.webp'}`}
+                src={`${SRC}${narrow ? 'school-entrance-916-last.webp' : 'school-entrance-last.webp'}`}
                 alt=""
                 draggable="false"
                 fetchPriority="high"
@@ -174,18 +144,21 @@ export default function Hero() {
                 ref={videoRef}
                 className={`h-full w-full object-cover ${narrow ? 'object-center' : 'object-[50%_60%]'}`}
                 style={{ width: '100%', height: '100%' }}
-                src={`${SRC}${narrow ? 'school-gate-916.mp4' : 'school-gate-1080.mp4'}`}
-                poster={`${SRC}${narrow ? 'school-gate-916-first.webp' : 'school-gate-first.webp'}`}
+                src={`${SRC}${narrow ? 'school-entrance-916.mp4' : 'school-entrance-1080.mp4'}`}
+                poster={`${SRC}${narrow ? 'school-entrance-916-first.webp' : 'school-entrance-first.webp'}`}
                 muted
                 playsInline
                 preload="auto"
                 aria-hidden="true"
                 onTimeUpdate={onTimeUpdate}
-                onEnded={() => setRevealed(true)}
+                onEnded={() => {
+                  playedRef.current = true;
+                  setRevealed(true);
+                }}
               />
             )}
-          </m.div>
-        </m.div>
+          </div>
+        </div>
 
         {/* Cinematic grade: soft vignette, a subtle lavender glow behind the school, warm light top right */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2]">
@@ -194,30 +167,24 @@ export default function Hero() {
           <div className="absolute -right-[8%] -top-[18%] h-[60%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgba(255,228,190,0.35),rgba(255,228,190,0))] mix-blend-screen" />
         </div>
 
-        {/* Background-video look: a tint settles in once everyone has arrived (the film itself gets a
-            very light blur above; no backdrop-filter, which mirrors the scene inside the 3D tilt) */}
+        {/* Background-video look: a tint settles in once everyone has arrived (kept light so the film
+            stays clear) */}
         <m.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(180deg,rgba(23,25,54,0.22)_0%,rgba(23,25,54,0.32)_50%,rgba(23,25,54,0.46)_100%)]"
+          className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(180deg,rgba(23,25,54,0.14)_0%,rgba(23,25,54,0.24)_50%,rgba(23,25,54,0.38)_100%)]"
           initial={reduce || skipIntro ? false : { opacity: 0 }}
           animate={{ opacity: revealed ? 1 : 0 }}
           transition={{ duration: reduce || skipIntro ? 0 : 1.1, ease: 'easeInOut' }}
         />
 
-        {/* Copy over the film: "Our Product" pill, heading, roles line, Get Started. It appears once everyone
+        {/* Copy over the film: heading, roles line, Get Started. It appears once everyone
             has arrived; reduced motion shows everything in place. */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4 pt-[var(--header-height)]">
           <div className="flex max-w-[min(94cqw,960px)] flex-col items-center text-center">
-            <m.p
-              {...up(0)}
-              className="pappa-hero-eyebrow relative inline-flex items-center rounded-full bg-white px-4 py-1.5 font-bold text-[#5048E5] shadow-[0_10px_26px_-8px_rgba(80,72,229,0.75)] ring-1 ring-[#C8C5FF] sm:px-5 sm:py-2"
-            >
-              Our Product
-            </m.p>
 
             <h1
               id="hero-heading"
-              className="pappa-hero-h1 relative sm:whitespace-nowrap mt-[clamp(10px,2cqh,20px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-white"
+              className="pappa-hero-h1 relative sm:whitespace-nowrap font-extrabold leading-[1.05] tracking-[-0.03em] text-white"
             >
               {[
                 { word: 'One', d: 0.1 },

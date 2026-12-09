@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Mail, MessageCircle, CalendarDays, School, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Mail, MessageCircle, CalendarDays, School, ArrowRight, CheckCircle2 } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import Badge from '../../../components/common/Badge';
 import { CONTACT_CONFIG } from '../../../data/contact';

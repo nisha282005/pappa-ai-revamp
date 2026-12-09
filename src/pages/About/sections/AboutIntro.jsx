@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeftRight, MonitorSmartphone, School, User, Users } from 'lucide-react';
+import { ArrowLeftRight, MonitorSmartphone, School, User, Users } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
 import Reveal from './Reveal';
@@ -15,16 +15,16 @@ function SwitchRoles(props) {
   return (
     <span className="relative inline-flex" aria-hidden="true">
       <User {...props} />
-      <ArrowLeftRight className="absolute -bottom-0.5 -right-2 h-3.5 w-3.5 rounded-full bg-[#ECEBFF] transition-colors duration-300 group-hover:bg-[#6A63E9] sm:h-4 sm:w-4" strokeWidth={2.4} />
+      <ArrowLeftRight className="absolute -bottom-0.5 -right-2 h-3.5 w-3.5 rounded-full bg-[#ECF8EF] transition-colors duration-300 group-hover:bg-[#6A63E9] sm:h-4 sm:w-4" strokeWidth={2.4} />
     </span>
   );
 }
 
 const FACTS = [
-  { Icon: Users, value: 'Flexible Roles', label: 'Designed for Every School Role' },
-  { Icon: SwitchRoles, value: 'One Account', label: 'Switch Between Your Roles' },
-  { Icon: MonitorSmartphone, value: 'Web + App', label: 'Access From Anywhere' },
-  { Icon: School, value: 'Multi-Campus', label: 'Manage Every Campus' },
+  { Icon: Users, tone: 'blue', value: 'Flexible Roles', label: 'Designed for Every School Role' },
+  { Icon: SwitchRoles, tone: 'green', value: 'One Account', label: 'Switch Between Your Roles' },
+  { Icon: MonitorSmartphone, tone: 'orange', value: 'Web + App', label: 'Access From Anywhere' },
+  { Icon: School, tone: 'red', value: 'Multi-Campus', label: 'Manage Every Campus' },
 ];
 
 export default function AboutIntro() {
@@ -73,13 +73,13 @@ export default function AboutIntro() {
         </div>
 
         <div role="list" className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-4 lg:gap-5">
-          {FACTS.map(({ Icon, value, label }, i) => (
+          {FACTS.map(({ Icon, tone, value, label }, i) => (
             <Reveal key={value} delay={0.06 * i} className="h-full">
               <div
                 role="listitem"
                 className="group flex h-full flex-col items-center rounded-[20px] border border-[#C8C5FF] bg-white px-3 pb-6 pt-4 text-center shadow-[0_18px_36px_-22px_rgba(79,70,229,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#5048E5] hover:bg-[#5048E5] hover:shadow-[0_26px_44px_-20px_rgba(80,72,229,0.6)] sm:px-5 dark:border-slate-700 dark:bg-none dark:bg-[#111827]"
               >
-                <span className="flex h-12 w-14 items-center justify-center rounded-[14px] bg-[#ECEBFF] text-[#3C36AD] transition-[transform,background-color,color] duration-300 group-hover:scale-110 group-hover:bg-white/15 group-hover:text-white sm:h-14 sm:w-16 dark:bg-indigo-500/15 dark:text-[#ACA8F8]">
+                <span className={`flex h-12 w-14 items-center justify-center rounded-[14px] ${TONES[tone].icon} transition-[transform,background-color,color] duration-300 group-hover:scale-110 group-hover:bg-white/15 group-hover:text-white sm:h-14 sm:w-16`}>
                   <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.9} aria-hidden="true" />
                 </span>
                 <span className="mt-3 text-[17px] font-extrabold leading-tight tracking-tight text-[#171936] transition-colors duration-300 group-hover:text-white sm:text-[21px] dark:text-white">{value}</span>

@@ -14,11 +14,14 @@ import {
   UserCheck,
   Users,
   Zap,
-} from 'lucide-react';
+} from '../../components/common/icons';
 import Container from '../../components/common/Container';
 import { FAQS } from '../../data/faq';
+import { TONES } from '../../utils/tones';
 
 const ICONS = { Bell, Info, Layers, School, ShieldCheck, Smartphone, UserCheck, Users };
+// Each question's icon has its own basic color (soft tile + colored icon).
+const ICON_TONES = { Info: 'blue', Users: 'green', Layers: 'orange', School: 'teal', Bell: 'yellow', UserCheck: 'red', Smartphone: 'blue', ShieldCheck: 'green' };
 
 export default function FAQ() {
   // All questions start closed; one opens at a time.
@@ -29,9 +32,7 @@ export default function FAQ() {
   };
 
   const renderIcon = (iconName, isOpen) => {
-    const iconClass = `w-4.5 h-4.5 sm:w-5 sm:h-5 transition-colors duration-200 ${
-      isOpen ? 'text-[#4F46E5] dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 group-hover:text-[#4F46E5] dark:group-hover:text-indigo-300'
-    }`;
+    const iconClass = 'w-4.5 h-4.5 sm:w-5 sm:h-5';
     const Icon = ICONS[iconName] || HelpCircle;
     return <Icon className={iconClass} strokeWidth={2} />;
   };
@@ -88,11 +89,9 @@ export default function FAQ() {
                 >
                   <div className="flex items-center gap-3.5 sm:gap-4 pr-3">
                     <div
-                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-200 ${
-                        isOpen
-                          ? 'bg-[#EEF2FF] dark:bg-indigo-950/80 shadow-2xs'
-                          : 'bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-[#EEF2FF] dark:group-hover:bg-indigo-950/80 group-hover:text-[#4F46E5] dark:group-hover:text-indigo-300'
-                      }`}
+                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-[box-shadow,transform] duration-200 ${
+                        TONES[ICON_TONES[item.icon] || 'blue'].icon
+                      } ${isOpen ? 'shadow-2xs scale-105' : 'group-hover:scale-105'}`}
                     >
                       {renderIcon(item.icon, isOpen)}
                     </div>

@@ -5,7 +5,7 @@ import {
   BellRing,
   ShieldCheck,
   Network,
-} from 'lucide-react';
+} from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
 
@@ -39,7 +39,7 @@ const PILLARS = [
   },
   {
     key: 'families',
-    tone: 'primary',
+    tone: 'red',
     num: '02',
     tag: 'Communication',
     icon: BellRing,
@@ -171,12 +171,12 @@ export default function SchoolDayBenefits() {
                         : 'bg-transparent border border-transparent hover:bg-[#F7F7FF] dark:hover:bg-slate-800/60 hover:border-slate-300'
                     }`}
                   >
-                    {/* Primary indigo icon badge on active/hover */}
+                    {/* Icon badge in the pillar's own basic color (solid when active) */}
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${
                         isActive
-                          ? `${t.solid} shadow-xs scale-105`
-                          : `${t.icon} group-hover:scale-105`
+                          ? `${TONES[pillar.tone].solid} shadow-xs scale-105`
+                          : `${TONES[pillar.tone].icon} group-hover:scale-105`
                       }`}
                     >
                       <Icon className="h-4.5 w-4.5" strokeWidth={1.9} aria-hidden="true" />

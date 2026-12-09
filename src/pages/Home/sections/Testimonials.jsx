@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { m, useInView, useReducedMotion } from 'framer-motion';
-import { User, Users } from 'lucide-react';
+import { User, Users } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
 

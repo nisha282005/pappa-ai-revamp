@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutGrid } from 'lucide-react';
+import { LayoutGrid } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 
 export default function FeaturesIntro() {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { m, useReducedMotion } from 'framer-motion';
-import { Bell, BookOpen, CalendarCheck, Check, ClipboardCheck, GraduationCap, Heart, ListChecks, Megaphone, ShieldCheck, UserCheck, Globe } from 'lucide-react';
+import { Bell, BookOpen, CalendarCheck, Check, ClipboardCheck, GraduationCap, Heart, ListChecks, Megaphone, ShieldCheck, UserCheck, Globe } from '../../../components/common/icons';
 
 /**
  * Motion graphics for the four How It Works steps (drawn in SVG, 600 x 400).

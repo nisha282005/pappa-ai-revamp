@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { m, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowRight, CalendarDays, Check, GraduationCap, Pause, Play, RotateCcw, ScanFace, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, Check, GraduationCap, Pause, Play, RotateCcw, ScanFace, ShieldCheck, Users } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
 
@@ -23,21 +23,21 @@ const PLAYBACK_RATE = 0.75;
 const STEP_MS = 5000;
 const STEPS = [
   {
-    id: 'checkin', num: '01', title: 'Safe Check-In', Icon: ScanFace, Badge: Check,
+    id: 'checkin', tone: 'blue', num: '01', title: 'Safe Check-In', Icon: ScanFace, Badge: Check,
     text: 'Record student arrivals and start the school day safely.',
     photo: '/images/hero/characters/school-backdrop', pos: '55% 50%',
     alt: 'A school building at the start of the day',
     status: { title: 'Check-In Successful', sub: 'Student check-in recorded.' },
   },
   {
-    id: 'classroom', num: '02', title: 'Connected Classroom Activities', Icon: CalendarDays, Badge: GraduationCap,
+    id: 'classroom', tone: 'orange', num: '02', title: 'Connected Classroom Activities', Icon: CalendarDays, Badge: GraduationCap,
     text: 'Keep courses, schedules, attendance and learning in sync.',
     photo: '/images/hero/hero-classroom-teacher-tablet', pos: '70% 40%',
     alt: 'A teacher and students in a classroom with a tablet',
     status: { title: 'Classroom Updated', sub: 'Schedules and activities in one place.' },
   },
   {
-    id: 'pickup', num: '03', title: 'Safe Student Pickup', Icon: Users, Badge: ShieldCheck,
+    id: 'pickup', tone: 'green', num: '03', title: 'Safe Student Pickup', Icon: Users, Badge: ShieldCheck,
     text: 'Ensure a smooth, verified handover to authorized parents and guardians.',
     photo: '/images/hero/hero-school-pickup-safety', pos: '55% 45%',
     alt: 'A parent greeting a child at the school gate at pickup time',
@@ -270,7 +270,8 @@ export default function ConnectedPlatform() {
               const on = i === active;
               const reached = i <= active;
               const last = i === N - 1;
-              const t = THEME;
+              // Cards share the brand style; each step's icon has its own basic color.
+              const t = { ...THEME, tile: TONES[st.tone].icon, badge: TONES[st.tone].solid };
               const { Icon, Badge } = st;
               return (
                 <li key={st.id} className={`relative flex gap-3 sm:gap-4 ${last ? "" : "lg:grow"}`}>

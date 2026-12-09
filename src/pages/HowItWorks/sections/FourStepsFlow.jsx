@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { m, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
-import { Check, Sparkles } from 'lucide-react';
+import { Check, Sparkles } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import StepScene from './StepScenes';
 

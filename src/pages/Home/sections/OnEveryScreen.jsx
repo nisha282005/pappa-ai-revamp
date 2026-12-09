@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { m, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { Laptop } from 'lucide-react';
+import { Laptop } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
 import { LOGIN_URL, APP_STORE_URL, PLAY_STORE_URL } from '../../../utils/constants';

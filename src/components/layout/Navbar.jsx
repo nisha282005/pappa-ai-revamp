@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X } from '../common/icons';
 import { NAV_LINKS } from '../../data/navigation';
 import { useMobileMenu } from '../../hooks/useMobileMenu';
 

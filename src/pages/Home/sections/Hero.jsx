@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { m, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '../../../components/common/icons';
 
 /**
  * Home hero: the school-entrance film (3D render, 10s). Files in public/videos/hero:

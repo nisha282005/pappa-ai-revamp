@@ -95,7 +95,6 @@ export default defineConfig({
           if (!id.includes('node_modules')) return undefined;
           if (/[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/.test(id)) return 'react';
           if (/[\\/]node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/.test(id)) return 'motion';
-          if (/[\\/]node_modules[\\/]lucide-react[\\/]/.test(id)) return 'icons';
           return undefined;
         },
       },

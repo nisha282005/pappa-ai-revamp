@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { m, useInView, useReducedMotion } from 'framer-motion';
-import { Building2, Presentation, Users, HeartHandshake } from 'lucide-react';
+import { Building2, Presentation, Users, HeartHandshake } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
 
@@ -39,7 +39,7 @@ const SLIDES = [
     alt: 'Smiling parents and their daughter looking at a phone together',
   },
   {
-    id: 'staff', tone: 'primary', role: 'Staff & Volunteers', Icon: HeartHandshake,
+    id: 'staff', tone: 'red', role: 'Staff & Volunteers', Icon: HeartHandshake,
     headline: 'Make every contribution count.',
     text: 'View assigned sessions, check in and submit hours for approval.',
     img: '/images/community/staff.webp', imgW: 500, imgH: 600, pos: '50% 22%',
@@ -220,7 +220,7 @@ export default function SchoolCommunity() {
                     {/* Text */}
                     <div className={`flex min-w-0 flex-1 flex-col ${mobile ? 'justify-start px-1.5 pb-1' : 'justify-center pr-1 lg:pr-3'}`}>
                       <div className="mb-2.5 flex items-center gap-2">
-                        <span className={`${mobile ? 'hidden' : 'flex'} h-8 w-8 items-center justify-center rounded-[10px] ${TONES.primary.icon}`}>
+                        <span className={`${mobile ? 'hidden' : 'flex'} h-8 w-8 items-center justify-center rounded-[10px] ${TONES[s.tone].icon}`}>
                           <Icon className="h-[17px] w-[17px]" strokeWidth={1.8} aria-hidden="true" />
                         </span>
                         <span className={`rounded-full px-3 py-1 text-[12.5px] font-bold ${TONES.primary.chip}`}>{s.role}</span>

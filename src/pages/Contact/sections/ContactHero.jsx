@@ -191,7 +191,7 @@ export default function ContactHero() {
                         required
                         value={form.message}
                         onChange={onChange}
-                        className={`${FIELD} resize-y py-2.5 min-h-[96px]`}
+                        className={`${FIELD} resize-none overflow-y-auto py-2.5 h-[96px]`}
                       />
                     </div>
 

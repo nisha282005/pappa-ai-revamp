@@ -18,7 +18,7 @@ export default function FAQ() {
   };
 
   return (
-    <div className="pappa-hero-after-spacer relative w-full bg-white dark:bg-[#0B0F19] font-sans py-10 sm:py-14 md:py-18 overflow-hidden select-none transition-colors duration-200">
+    <div className="pappa-hero-after-spacer relative w-full bg-white dark:bg-[#0B0F19] font-sans py-6 sm:py-8 md:py-10 overflow-hidden select-none transition-colors duration-200">
       {/* Subtle ambient lavender glow behind content */}
       <div
         className="absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-[320px] bg-gradient-to-tr from-indigo-100/35 via-purple-100/25 to-indigo-50/30 dark:from-indigo-950/20 dark:via-purple-950/15 dark:to-indigo-950/10 rounded-full blur-3xl pointer-events-none -z-10"
@@ -27,16 +27,7 @@ export default function FAQ() {
 
       <Container>
         {/* Centered FAQ Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          {/* Eyebrow Badge - Centered directly above the headline */}
-          <div className="flex justify-center mb-3 sm:mb-4">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full pappa-tag pappa-tone-sky select-none hover:scale-105 transition-transform duration-200 shadow-2xs">
-              <span className="text-[12px] sm:text-[12.5px] font-semibold tracking-tight">
-                FAQs
-              </span>
-            </div>
-          </div>
-
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
           {/* Heading */}
           <h1 className="font-sans text-[30px] sm:text-[38px] md:text-[44px] lg:text-[48px] font-bold text-[#0F172A] dark:text-white tracking-tight leading-[1.15] mb-3 sm:mb-3.5">
             Frequently Asked Questions

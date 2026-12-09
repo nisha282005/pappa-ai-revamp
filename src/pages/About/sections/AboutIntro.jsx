@@ -16,7 +16,7 @@ function SwitchRoles(props) {
   return (
     <span className="relative inline-flex" aria-hidden="true">
       <User {...props} />
-      <ArrowLeftRight className="absolute -bottom-0.5 -right-2 h-3.5 w-3.5 rounded-full bg-[#ECF8EF] transition-colors duration-300 group-hover:bg-[#6A63E9] sm:h-4 sm:w-4" strokeWidth={2.4} />
+      <ArrowLeftRight className="absolute -bottom-0.5 -right-2 h-3.5 w-3.5 rounded-full bg-[#ECF8EF] sm:h-4 sm:w-4" strokeWidth={2.4} />
     </span>
   );
 }

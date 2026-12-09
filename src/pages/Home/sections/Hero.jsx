@@ -3,7 +3,7 @@ import { m, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 /**
- * Home hero: the school-entrance film (3D render, 1920x1080, 10s: school-entrance-1080.mp4).
+ * Home hero: the school-entrance film (3D render, 1920x1080, 10s: hero-film-1080.mp4).
  *
  *   0s     The closed gate; the camera slowly pushes in.
  *   ~3s    The gate opens and the school community walks toward the viewer.
@@ -16,8 +16,8 @@ import { ArrowRight } from 'lucide-react';
  * page. Scrolling down and back up within Home does not replay it.
  *
  * The film never moves with the pointer (no tilt or parallax). Phones (under 768px) and portrait tablets get their own
- * vertical film (school-entrance-916.mp4, 1080x1920), filling the screen. The film is shown sharp: no blur or zoom on top of it.
- * The previous film (school-gate-*) is backed up outside the repo.
+ * vertical film (hero-film-916.mp4, 1080x1920), filling the screen. The film is shown sharp: no blur or zoom on top of it.
+ * Earlier films are backed up outside the repo.
  * Reduced motion (or blocked autoplay): the final frame with the copy, no playback.
  * Earlier versions kept: HeroClassic.jsx, Hero3D.jsx; the image-layer gate story is in git history.
  */
@@ -131,7 +131,7 @@ export default function Hero() {
           <div className="h-full w-full">
             {still ? (
               <img
-                src={`${SRC}${narrow ? 'school-entrance-916-last.webp' : 'school-entrance-last.webp'}`}
+                src={`${SRC}${narrow ? 'hero-film-916-last.webp' : 'hero-film-1080-last.webp'}`}
                 alt=""
                 draggable="false"
                 fetchPriority="high"
@@ -144,8 +144,8 @@ export default function Hero() {
                 ref={videoRef}
                 className={`h-full w-full object-cover ${narrow ? 'object-center' : 'object-[50%_60%]'}`}
                 style={{ width: '100%', height: '100%' }}
-                src={`${SRC}${narrow ? 'school-entrance-916.mp4' : 'school-entrance-1080.mp4'}`}
-                poster={`${SRC}${narrow ? 'school-entrance-916-first.webp' : 'school-entrance-first.webp'}`}
+                src={`${SRC}${narrow ? 'hero-film-916.mp4' : 'hero-film-1080.mp4'}`}
+                poster={`${SRC}${narrow ? 'hero-film-916-first.webp' : 'hero-film-1080-first.webp'}`}
                 muted
                 playsInline
                 preload="auto"

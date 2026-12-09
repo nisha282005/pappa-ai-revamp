@@ -40,7 +40,7 @@ export default function AboutPeople() {
         <div role="list" className="mx-auto mt-8 grid max-w-[980px] grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:mt-9 lg:grid-cols-5">
           {PEOPLE.map(({ id, name, role, alt, bg }, i) => (
             <Reveal key={id} delay={0.06 * i} className={`h-full ${i === PEOPLE.length - 1 ? 'col-span-2 mx-auto w-1/2 sm:col-span-1 sm:w-full' : ''}`}>
-              <figure
+              <div
                 role="listitem"
                 className="group h-full rounded-[16px] bg-white p-1.5 shadow-[0_18px_36px_-20px_rgba(60,54,173,0.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_44px_-22px_rgba(60,54,173,0.6)] dark:bg-[#111827]"
               >
@@ -55,11 +55,11 @@ export default function AboutPeople() {
                     style={{ height: 'auto' }}
                   />
                 </div>
-                <figcaption className="px-1.5 pb-1 pt-2">
+                <div className="px-1.5 pb-1 pt-2">
                   <span className="block text-[13.5px] font-extrabold leading-snug text-[#171936] sm:text-[14px] dark:text-white">{name}</span>
                   <span className="block text-[11.5px] text-[#62677A] dark:text-slate-400">{role}</span>
-                </figcaption>
-              </figure>
+                </div>
+              </div>
             </Reveal>
           ))}
         </div>

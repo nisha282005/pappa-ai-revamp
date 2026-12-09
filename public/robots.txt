@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hero-preview
+
+Sitemap: https://glowing-cobbler-e23ded.netlify.app/sitemap.xml

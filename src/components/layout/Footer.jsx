@@ -94,7 +94,7 @@ export default function Footer() {
           <nav aria-label="Contact and legal" className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:col-span-6">
             {COLUMNS.map(({ title, lines, address }) => (
               <div key={title}>
-                <h3 className="text-[15px] font-bold text-[#0F172A] dark:text-white">{title}</h3>
+                <h2 className="text-[15px] font-bold text-[#0F172A] dark:text-white">{title}</h2>
                 {address ? (
                   <address className="mt-3 text-[14px] not-italic leading-relaxed text-[#475569] dark:text-slate-400">
                     {address.map((line) => (

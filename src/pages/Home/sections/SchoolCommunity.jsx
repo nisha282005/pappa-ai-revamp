@@ -228,7 +228,8 @@ export default function SchoolCommunity() {
                       <h3 className={`font-extrabold leading-[1.15] tracking-tight text-[#171936] dark:text-white ${kind === 'desktop' ? 'text-[22px]' : mobile ? 'text-[17px]' : 'text-[19px]'}`}>
                         {s.headline}
                       </h3>
-                      <p className={`mt-2 leading-relaxed text-[#62677A] dark:text-slate-400 ${kind === 'desktop' ? 'text-[13.5px]' : 'text-[13px]'}`}>{s.text}</p>
+                      {/* Side cards are faded to 72%, so their text starts darker to stay readable (4.5:1) once faded. */}
+                      <p className={`mt-2 leading-relaxed ${isActive ? 'text-[#555A6C]' : 'text-[#3A3E4D]'} dark:text-slate-400 ${kind === 'desktop' ? 'text-[13.5px]' : 'text-[13px]'}`}>{s.text}</p>
                     </div>
                   </article>
                 </m.div>

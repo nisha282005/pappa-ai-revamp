@@ -22,6 +22,14 @@ export const PAGE_METADATA = {
     title: 'FAQ | Pappa.ai',
     description: 'Find answers to common questions about Pappa.ai school onboarding, data safety, privacy, and feature modules.',
   },
+  '/privacy-policy': {
+    title: 'Privacy Policy | Pappa.ai',
+    description: 'How Pappa.ai collects, uses and protects personal information for schools, staff, parents and students.',
+  },
+  '/terms-and-conditions': {
+    title: 'Terms & Conditions | Pappa.ai',
+    description: 'The terms that apply when schools and their communities use the Pappa.ai website and platform.',
+  },
   '/contact': {
     title: 'Contact Pappa.ai',
     description: 'Get in touch with Pappa.ai for personalized walkthroughs, school onboarding inquiries, and institutional pricing.',

@@ -61,13 +61,13 @@ function preloadAboveTheFold() {
           .filter((f) => FONT_WEIGHTS.includes(f.fileName.match(/latin-(\d+)-normal/)[1]))
           .map((f) => `<link rel="preload" href="/${f.fileName}" as="font" type="font/woff2" crossorigin>`);
         // Home only: the hero frame that is on screen first (the largest paint). It mirrors Hero.jsx:
-        // the 9:16 files at 767px and below; the first frame (the video's poster), or the last
+        // the 9:16 files on phones and portrait tablets (same media query as Hero.jsx); the first frame (the video's poster), or the last
         // frame when reduced motion is on.
         const heroPreload =
           `<script>(function(){var p=location.pathname.replace(/\\/+$/,'')||'/';if(p!=='/')return;` +
-          `var n=matchMedia('(max-width: 767px)').matches,s=matchMedia('(prefers-reduced-motion: reduce)').matches;` +
+          `var n=matchMedia('(max-width: 767px), (orientation: portrait) and (max-width: 1199px)').matches,s=matchMedia('(prefers-reduced-motion: reduce)').matches;` +
           `var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';` +
-          `l.href='/videos/hero/school-gate-'+(n?'916-':'')+(s?'last':'first')+'.webp';document.head.appendChild(l);})();</script>`;
+          `l.href='/videos/hero/hero-film-'+(n?'916-':'1080-')+(s?'last':'first')+'.webp';document.head.appendChild(l);})();</script>`;
         return html.replace('</head>', `  ${fonts.join('\n  ')}\n  ${heroPreload}\n</head>`);
       },
     },

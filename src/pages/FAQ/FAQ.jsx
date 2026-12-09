@@ -142,9 +142,9 @@ export default function FAQ() {
                 <HelpCircle className="w-5 h-5 text-[#4F46E5] dark:text-indigo-400" strokeWidth={2.2} />
               </div>
               <div>
-                <h3 className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] dark:text-white leading-tight">
+                <h2 className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] dark:text-white leading-tight">
                   Still have a question?
-                </h3>
+                </h2>
                 <p className="text-[13px] sm:text-[13.5px] text-[#64748B] dark:text-slate-400 mt-0.5">
                   We're here to help you.
                 </p>
@@ -170,9 +170,9 @@ export default function FAQ() {
                 <div className="w-11 h-11 rounded-full pappa-tone-indigo flex items-center justify-center mb-3 shadow-2xs">
                   <ShieldCheck className="w-5 h-5" strokeWidth={2.2} />
                 </div>
-                <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
+                <h3 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
                   Secure & Reliable
-                </h4>
+                </h3>
                 <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400 leading-normal">
                   Your school data is always safe with us.
                 </p>
@@ -183,9 +183,9 @@ export default function FAQ() {
                 <div className="w-11 h-11 rounded-full pappa-tone-mint flex items-center justify-center mb-3 shadow-2xs">
                   <Zap className="w-5 h-5" strokeWidth={2.2} />
                 </div>
-                <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
+                <h3 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
                   Quick to Set Up
-                </h4>
+                </h3>
                 <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400 leading-normal">
                   Get your institution started in no time.
                 </p>
@@ -196,9 +196,9 @@ export default function FAQ() {
                 <div className="w-11 h-11 rounded-full pappa-tone-peach flex items-center justify-center mb-3 shadow-2xs">
                   <Headphones className="w-5 h-5" strokeWidth={2.2} />
                 </div>
-                <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
+                <h3 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
                   Dedicated Support
-                </h4>
+                </h3>
                 <p className="text-[12.5px] sm:text-[13px] text-slate-500 dark:text-slate-400 leading-normal">
                   Our team is here whenever you need help.
                 </p>

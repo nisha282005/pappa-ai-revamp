@@ -67,6 +67,8 @@ export default function ConnectedPlatform() {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { amount: 0.35 });
+  // Fetch the film only when the section is getting close (not with the first screen).
+  const near = useInView(sectionRef, { once: true, margin: '800px 0px' });
   const [elapsed, setElapsed] = useState(0);
   const [realMs, setRealMs] = useState(TOTAL); // the film's playing time at PLAYBACK_RATE
   const [playing, setPlaying] = useState(false);
@@ -184,10 +186,9 @@ export default function ConnectedPlatform() {
             <div className="group/player relative aspect-[16/9] overflow-hidden rounded-[20px] bg-[#131927]">
               <video
                 ref={videoRef}
-                src="/videos/school-day.mp4"
                 muted
                 playsInline
-                preload="auto"
+                preload={near ? 'auto' : 'none'}
                 poster="/videos/school-day-poster.webp"
                 aria-label="A school morning check-in with Pappa.ai"
                 onLoadedMetadata={(e) => {
@@ -199,7 +200,10 @@ export default function ConnectedPlatform() {
                 onTimeUpdate={onTime}
                 onEnded={onEnded}
                 className="absolute inset-0 z-0 h-full w-full object-cover"
-              />
+              >
+                <source src="/videos/school-day.webm" type="video/webm; codecs=vp9" />
+                <source src="/videos/school-day.mp4" type="video/mp4" />
+              </video>
               <canvas
                 ref={snapRef}
                 aria-hidden="true"

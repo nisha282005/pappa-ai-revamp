@@ -3,7 +3,11 @@ import { m, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 /**
- * Home hero: the school-entrance film (3D render, 1920x1080, 10s: hero-film-1080.mp4).
+ * Home hero: the school-entrance film (3D render, 10s). Files in public/videos/hero:
+ *   hero-film-1080.webm (VP9, 1920x1080) with hero-film-1080.mp4 (H.264) as the fallback;
+ *   hero-film-916.webm / .mp4 (720x1280) for phones and portrait tablets.
+ * Loading: the poster (first frame) paints first; the film itself is only fetched once the page
+ * has finished loading (or after 3s at most), so it never competes with the page's own code.
  *
  *   0s     The closed gate; the camera slowly pushes in.
  *   ~3s    The gate opens and the school community walks toward the viewer.
@@ -16,7 +20,7 @@ import { ArrowRight } from 'lucide-react';
  * page. Scrolling down and back up within Home does not replay it.
  *
  * The film never moves with the pointer (no tilt or parallax). Phones (under 768px) and portrait tablets get their own
- * vertical film (hero-film-916.mp4, 1080x1920), filling the screen. The film is shown sharp: no blur or zoom on top of it.
+ * vertical film (hero-film-916), filling the screen. The film is shown sharp: no blur or zoom on top of it.
  * Earlier films are backed up outside the repo.
  * Reduced motion (or blocked autoplay): the final frame with the copy, no playback.
  * Earlier versions kept: HeroClassic.jsx, Hero3D.jsx; the image-layer gate story is in git history.
@@ -68,17 +72,31 @@ export default function Hero() {
     const v = videoRef.current;
     if (!v) return undefined;
     let cancelled = false;
-    const p = v.play();
-    if (p && p.catch) {
-      p.catch(() => {
-        if (!cancelled) {
-          setStill(true);
-          setRevealed(true);
-        }
-      });
+    let timer = 0;
+    const start = () => {
+      if (cancelled) return;
+      window.removeEventListener('load', start);
+      clearTimeout(timer);
+      const p = v.play();
+      if (p && p.catch) {
+        p.catch(() => {
+          if (!cancelled) {
+            setStill(true);
+            setRevealed(true);
+          }
+        });
+      }
+    };
+    // Wait for the page to finish loading (the poster is on screen meanwhile), at most 3s.
+    if (document.readyState === 'complete') start();
+    else {
+      window.addEventListener('load', start);
+      timer = setTimeout(start, 3000);
     }
     return () => {
       cancelled = true;
+      window.removeEventListener('load', start);
+      clearTimeout(timer);
     };
   }, [reduce, skipIntro, narrow]);
 
@@ -144,18 +162,20 @@ export default function Hero() {
                 ref={videoRef}
                 className={`h-full w-full object-cover ${narrow ? 'object-center' : 'object-[50%_60%]'}`}
                 style={{ width: '100%', height: '100%' }}
-                src={`${SRC}${narrow ? 'hero-film-916.mp4' : 'hero-film-1080.mp4'}`}
                 poster={`${SRC}${narrow ? 'hero-film-916-first.webp' : 'hero-film-1080-first.webp'}`}
                 muted
                 playsInline
-                preload="auto"
+                preload="none"
                 aria-hidden="true"
                 onTimeUpdate={onTimeUpdate}
                 onEnded={() => {
                   playedRef.current = true;
                   setRevealed(true);
                 }}
-              />
+              >
+                <source src={`${SRC}${narrow ? 'hero-film-916.webm' : 'hero-film-1080.webm'}`} type="video/webm; codecs=vp9" />
+                <source src={`${SRC}${narrow ? 'hero-film-916.mp4' : 'hero-film-1080.mp4'}`} type="video/mp4" />
+              </video>
             )}
           </div>
         </div>

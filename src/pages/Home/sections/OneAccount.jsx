@@ -87,6 +87,8 @@ function Stage({ cfg, reduceMotion }) {
   const wrapRef = useRef(null);
   const [scale, setScale] = useState(1);
   const inView = useInView(wrapRef, { amount: 0.35 });
+  // Looser check for the orbit: it only needs to run while some of the stage is on (or near) screen.
+  const onScreen = useInView(wrapRef, { margin: '200px 0px' });
 
   const angle = useMotionValue(0);
   const spread = useMotionValue(reduceMotion ? 1 : 0);
@@ -101,12 +103,14 @@ function Stage({ cfg, reduceMotion }) {
     return () => ro.disconnect();
   }, [W]);
 
-  // Slow, continuous orbit
+  // Slow, continuous orbit. Paused while the stage is off screen (it would otherwise update
+  // every frame for nothing); it resumes from the same angle when the stage comes back.
   useEffect(() => {
-    if (reduceMotion) return undefined;
-    const controls = animate(angle, 360, { duration: 90, ease: 'linear', repeat: Infinity });
+    if (reduceMotion || !onScreen) return undefined;
+    const from = angle.get() % 360;
+    const controls = animate(angle, [from, from + 360], { duration: 90, ease: 'linear', repeat: Infinity });
     return () => controls.stop();
-  }, [angle, reduceMotion]);
+  }, [angle, reduceMotion, onScreen]);
 
   // Spread out from the hub whenever the section scrolls into view; gather back when it leaves
   useEffect(() => {

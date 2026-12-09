@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { m, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Laptop } from 'lucide-react';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
@@ -20,8 +20,9 @@ export default function OnEveryScreen() {
   const animate = !reduceMotion && !isPhone;
 
   const panelRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: panelRef, offset: ['start end', 'end start'] });
-  const deviceY = useTransform(scrollYProgress, [0, 1], [35, -35]);
+  // The scroll drift is only tracked while the panel is near the screen: framer-motion's scroll
+  // tracker measures the page on every frame, which is wasted work (and layout) elsewhere.
+  const near = useInView(panelRef, { margin: '400px 0px' });
 
   const reveal = (delay = 0) =>
     reduceMotion
@@ -77,7 +78,7 @@ export default function OnEveryScreen() {
 
             {/* Devices */}
             <m.div className="relative mx-auto flex w-full max-w-[520px] items-center justify-center" {...reveal(0.1)}>
-              <m.div className="relative w-full" style={animate ? { y: deviceY } : undefined}>
+              <DeviceDrift active={animate && near} targetRef={panelRef}>
                 <img
                   src="/images/on-every-screen/pappa-devices-black.webp"
                   width={1376}
@@ -88,11 +89,23 @@ export default function OnEveryScreen() {
                   className="pointer-events-none block w-full select-none object-contain drop-shadow-[0_30px_50px_rgba(79,70,229,0.22)] transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:group-hover:scale-100"
                   style={{ height: 'auto' }}
                 />
-              </m.div>
+              </DeviceDrift>
             </m.div>
           </div>
       </Container>
       </div>
     </section>
   );
+}
+
+/** Wraps the devices image; when active it drifts with scroll (35px down to 35px up across the panel). */
+function DeviceDrift({ active, targetRef, children }) {
+  if (!active) return <div className="relative w-full">{children}</div>;
+  return <ScrollDrift targetRef={targetRef}>{children}</ScrollDrift>;
+}
+
+function ScrollDrift({ targetRef, children }) {
+  const { scrollYProgress } = useScroll({ target: targetRef, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], [35, -35]);
+  return <m.div className="relative w-full" style={{ y }}>{children}</m.div>;
 }

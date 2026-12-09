@@ -3,6 +3,7 @@ import { m, useInView, useReducedMotion } from 'framer-motion';
 import { Building2, Presentation, Users, HeartHandshake } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
+import IconTile from '../../../components/common/IconTile';
 
 /**
  * Home, section 05: "Built around your school community."
@@ -220,9 +221,7 @@ export default function SchoolCommunity() {
                     {/* Text */}
                     <div className={`flex min-w-0 flex-1 flex-col ${mobile ? 'justify-start px-1.5 pb-1' : 'justify-center pr-1 lg:pr-3'}`}>
                       <div className="mb-2.5 flex items-center gap-2">
-                        <span className={`${mobile ? 'hidden' : 'flex'} h-8 w-8 items-center justify-center rounded-[10px] ${TONES[s.tone].icon}`}>
-                          <Icon className="h-[17px] w-[17px]" strokeWidth={1.8} aria-hidden="true" />
-                        </span>
+                        {!mobile && <IconTile icon={Icon} tone={s.tone} />}
                         <span className={`rounded-full px-3 py-1 text-[12.5px] font-bold ${TONES.primary.chip}`}>{s.role}</span>
                       </div>
                       <h3 className={`font-extrabold leading-[1.15] tracking-tight text-[#171936] dark:text-white ${kind === 'desktop' ? 'text-[22px]' : mobile ? 'text-[17px]' : 'text-[19px]'}`}>

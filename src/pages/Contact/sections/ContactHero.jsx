@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Mail, MessageCircle, CalendarDays, School, ArrowRight, CheckCircle2 } from '../../../components/common/icons';
+import { Mail, Phone, MapPin, ArrowRight, CheckCircle2 } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import Badge from '../../../components/common/Badge';
 import { CONTACT_CONFIG } from '../../../data/contact';
 
-const HIGHLIGHTS = [
-  { icon: MessageCircle, title: 'Get Answers', text: 'Quick support for your questions', tone: 'pappa-tone-indigo' },
-  { icon: CalendarDays, title: 'Book a Demo', text: 'See Pappa.ai in action', tone: 'pappa-tone-peach' },
-  { icon: School, title: 'Find the Right Fit', text: 'How it works for your institution', tone: 'pappa-tone-mint' },
+const DETAILS = [
+  { icon: Mail, label: 'Email', value: 'pappa.ai@maitsys.com', href: 'mailto:pappa.ai@maitsys.com', color: 'text-[#5048E5] dark:text-[#ACA8F8]' },
+  { icon: Phone, label: 'Phone', value: '+1 (978) 472-2177', href: 'tel:+19784722177', color: 'text-[#3DA755] dark:text-[#A9DEB4]' },
+  { icon: MapPin, label: 'Address', value: '1 Marina Park Drive, Boston, MA 02210', color: 'text-[#EA6A1F] dark:text-[#FDBA8C]' },
 ];
 
 const EMPTY = { name: '', email: '', subject: '', message: '' };
@@ -16,6 +16,19 @@ const EMPTY = { name: '', email: '', subject: '', message: '' };
 const LABEL = 'block text-sm font-semibold text-[#0F172A] dark:text-white mb-1.5';
 const FIELD =
   'w-full rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-[#0B0F19] px-4 text-[15px] text-[#0F172A] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 hover:border-[#CBD5E1] dark:hover:border-slate-600 focus:border-[#4F46E5] dark:focus:border-indigo-400 focus:outline-none transition-colors duration-200';
+
+/* Background: soft lavender waves with fine flowing lines (public/images/contact/contact-bg.webp).
+   Phones: no image, just the plain soft lavender gradient of the section.
+   Dark mode keeps the plain dark gradient instead. */
+function WaveBackground() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 hidden bg-cover bg-center bg-no-repeat sm:block dark:hidden sm:dark:hidden"
+      style={{ backgroundImage: "url('/images/contact/contact-bg.webp')" }}
+    />
+  );
+}
 
 function Required() {
   return (
@@ -71,14 +84,12 @@ export default function ContactHero() {
   return (
     <section
       aria-labelledby="contact-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-br from-[#F8F7FF] via-[#F5F3FF] to-[#EEF2FF] dark:from-[#0B0F19] dark:via-[#0B0F19] dark:to-[#111433] min-h-[100svh] flex items-center pt-[88px] pb-14 sm:pt-[104px] lg:pt-[96px] lg:pb-16 font-sans transition-colors duration-200"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-[#FAFAFF] via-[#F5F4FF] to-[#EFEDFE] dark:from-[#0B0F19] dark:via-[#0B0F19] dark:to-[#111433] min-h-[100svh] flex items-center pt-[88px] pb-14 sm:pt-[104px] lg:pt-[96px] lg:pb-16 font-sans transition-colors duration-200"
     >
-      {/* Soft ambient glows */}
-      <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-0 -z-10 h-[420px] w-[520px] rounded-full bg-[#C7D2FE]/50 dark:bg-indigo-600/15 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 -left-20 -z-10 h-[360px] w-[420px] rounded-full bg-[#EDE9FE]/70 dark:bg-purple-700/10 blur-3xl" />
+      <WaveBackground />
 
       <Container>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:gap-x-14 lg:gap-y-6 xl:gap-x-20">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8 xl:gap-x-20">
           {/* Intro */}
           <div className="lg:col-start-1 lg:row-start-1">
             <Badge variant="pink" icon={Mail} className="mb-4">
@@ -124,7 +135,7 @@ export default function ContactHero() {
                   </p>
 
                   <form onSubmit={onSubmit} className="mt-6 space-y-4">
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-4">
                       <div>
                         <label htmlFor="contact-name" className={LABEL}>
                           Name
@@ -209,47 +220,24 @@ export default function ContactHero() {
             </div>
           </div>
 
-          {/* Illustration + highlights. On desktop this block sits at the bottom of its row,
-              so it ends level with the bottom of the form card. */}
-          <div className="lg:col-start-1 lg:row-start-2 lg:self-end">
-            {/* Light: soft edges that blend into the page.
-                Visibility is toggled on wrappers, because the global img reset sets display:block. */}
-            <div className="dark:hidden">
-            <img
-              src="/images/contact/contact-school.webp"
-              alt="Illustration of a school building with trees"
-              width={745}
-              height={270}
-              className="block w-full max-w-[520px] select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_24%,#000_76%,transparent_100%),linear-gradient(to_right,transparent_0%,#000_10%,#000_90%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
-              // Same proportions as the dark card so both themes line up with the form.
-              style={{ height: 'auto', aspectRatio: '700 / 208', objectFit: 'cover' }}
-            />
-            </div>
-            {/* Dark: twilight school illustration softly blended into the dark background */}
-            <div className="hidden dark:block">
-            <img
-              src="/images/contact/contact-school-dark.webp"
-              width={1376}
-              height={768}
-              alt="Twilight illustration of a school building with warm lit windows and trees"
-              loading="lazy"
-              className="block w-full max-w-[520px] select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_24%,#000_76%,transparent_100%),linear-gradient(to_right,transparent_0%,#000_10%,#000_90%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
-              style={{ height: 'auto', aspectRatio: '700 / 208', objectFit: 'cover', objectPosition: 'center 58%' }}
-            />
-            </div>
-
-            <ul className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-0">
-              {HIGHLIGHTS.map(({ icon: Icon, title, text, tone }, i) => (
-                <li
-                  key={title}
-                  className={`flex items-start gap-3 sm:px-4 ${i === 0 ? 'sm:pl-0' : 'sm:border-l sm:border-[#DDD6FE] dark:sm:border-slate-700'}`}
-                >
-                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tone}`}>
-                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                  </span>
+          {/* Contact details, stacked right under the intro. */}
+          <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+            <ul className="space-y-4">
+              {DETAILS.map(({ icon: Icon, label, value, href, color }) => (
+                <li key={label} className="flex items-center gap-4">
+                  <Icon className={`h-8 w-8 shrink-0 ${color}`} aria-hidden="true" />
                   <span className="min-w-0">
-                    <span className="block text-sm font-bold leading-tight text-[#0F172A] dark:text-white">{title}</span>
-                    <span className="mt-1 block text-[13px] leading-snug text-[#475569] dark:text-slate-400">{text}</span>
+                    <span className="block text-sm text-[#475569] dark:text-slate-400">{label}</span>
+                    {href ? (
+                      <a
+                        href={href}
+                        className="block break-words text-base font-bold text-[#0F172A] dark:text-white hover:text-[#4F46E5] dark:hover:text-indigo-300 transition-colors"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      <span className="block text-base font-bold text-[#0F172A] dark:text-white">{value}</span>
+                    )}
                   </span>
                 </li>
               ))}

@@ -15,9 +15,9 @@ import { ArrowRight } from '../../../components/common/icons';
  *          "One Connected Platform" with Get Started appears on top.
  *   10s    The film holds on its last frame (no loop).
  *
- * The film plays once, the copy appears, and it then holds on its last frame. It plays again from
- * the start each time the Home page is opened: a new visit, a reload, or coming back from another
- * page. Scrolling down and back up within Home does not replay it.
+ * The film plays once per browser session, the copy appears, and it then holds on its last frame.
+ * After it has started once, a reload or coming back from another page shows the last frame with
+ * the copy straight away (no film). A new tab or a new visit plays it again.
  *
  * The film never moves with the pointer (no tilt or parallax). Phones (under 768px) and portrait tablets get their own
  * vertical film (hero-film-916), filling the screen. The film is shown sharp: no blur or zoom on top of it.
@@ -34,6 +34,24 @@ function scrollToNext() {
   const el = document.getElementById('school-day');
   if (!el) return;
   window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+}
+
+// The film plays once per browser session (tab). sessionStorage survives reloads and in-site
+// navigation and is cleared when the tab is closed, so a new visit plays it again.
+const PLAYED_KEY = 'pappa-hero-film-played';
+function hasPlayedThisSession() {
+  try {
+    return window.sessionStorage.getItem(PLAYED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+function markPlayedThisSession() {
+  try {
+    window.sessionStorage.setItem(PLAYED_KEY, '1');
+  } catch {
+    /* storage blocked: the film simply plays again next time */
+  }
 }
 
 function useMedia(query) {
@@ -53,8 +71,9 @@ export default function Hero() {
   const narrow = useMedia('(max-width: 767px), (orientation: portrait) and (max-width: 1199px)');
   const videoRef = useRef(null);
   const sectionRef = useRef(null);
-  // Reduced motion: show the last frame and the copy at once, without playing the film.
-  const [skipIntro] = useState(() => reduce);
+  // Reduced motion, or the film already started once in this browser session (reload, coming
+  // back from another page): show the last frame and the copy at once, without playing the film.
+  const [skipIntro] = useState(() => reduce || hasPlayedThisSession());
   const [revealed, setRevealed] = useState(skipIntro);
   const [still, setStill] = useState(skipIntro); // show the last frame instead of the film
   // Set once the film has played: it then never starts again until the page is opened anew.
@@ -167,6 +186,7 @@ export default function Hero() {
                 playsInline
                 preload="none"
                 aria-hidden="true"
+                onPlaying={markPlayedThisSession}
                 onTimeUpdate={onTimeUpdate}
                 onEnded={() => {
                   playedRef.current = true;

@@ -3,6 +3,7 @@ import { ArrowLeftRight, MonitorSmartphone, School, User, Users } from '../../..
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
 import Reveal from './Reveal';
+import IconTile from '../../../components/common/IconTile';
 
 /**
  * About: photo on the left, mission and vision on the right, then four product fact cards in a
@@ -79,9 +80,7 @@ export default function AboutIntro() {
                 role="listitem"
                 className="group flex h-full flex-col items-center rounded-[20px] border border-[#C8C5FF] bg-white px-3 pb-6 pt-4 text-center shadow-[0_18px_36px_-22px_rgba(79,70,229,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#5048E5] hover:bg-[#5048E5] hover:shadow-[0_26px_44px_-20px_rgba(80,72,229,0.6)] sm:px-5 dark:border-slate-700 dark:bg-none dark:bg-[#111827]"
               >
-                <span className={`flex h-12 w-14 items-center justify-center rounded-[14px] ${TONES[tone].icon} transition-[transform,background-color,color] duration-300 group-hover:scale-110 group-hover:bg-white/15 group-hover:text-white sm:h-14 sm:w-16`}>
-                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.9} aria-hidden="true" />
-                </span>
+                <IconTile icon={Icon} tone={tone} />
                 <span className="mt-3 text-[17px] font-extrabold leading-tight tracking-tight text-[#171936] transition-colors duration-300 group-hover:text-white sm:text-[21px] dark:text-white">{value}</span>
                 <span className="mt-1.5 text-[12.5px] text-[#4D5461] transition-colors duration-300 group-hover:text-[#E4E2FF] sm:text-[14px] dark:text-slate-400">{label}</span>
               </div>

@@ -17,7 +17,7 @@ import {
 } from '../../components/common/icons';
 import Container from '../../components/common/Container';
 import { FAQS } from '../../data/faq';
-import { TONES } from '../../utils/tones';
+import IconTile from '../../components/common/IconTile';
 
 const ICONS = { Bell, Info, Layers, School, ShieldCheck, Smartphone, UserCheck, Users };
 // Each question's icon has its own basic color (soft tile + colored icon).
@@ -29,12 +29,6 @@ export default function FAQ() {
 
   const toggleQuestion = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
-  };
-
-  const renderIcon = (iconName, isOpen) => {
-    const iconClass = 'w-4.5 h-4.5 sm:w-5 sm:h-5';
-    const Icon = ICONS[iconName] || HelpCircle;
-    return <Icon className={iconClass} strokeWidth={2} />;
   };
 
   return (
@@ -88,13 +82,7 @@ export default function FAQ() {
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-center gap-3.5 sm:gap-4 pr-3">
-                    <div
-                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-[box-shadow,transform] duration-200 ${
-                        TONES[ICON_TONES[item.icon] || 'blue'].icon
-                      } ${isOpen ? 'shadow-2xs scale-105' : 'group-hover:scale-105'}`}
-                    >
-                      {renderIcon(item.icon, isOpen)}
-                    </div>
+                    <IconTile icon={ICONS[item.icon] || HelpCircle} tone={ICON_TONES[item.icon] || 'blue'} />
                     <span
                       className={`text-[15px] sm:text-[16px] font-semibold leading-snug transition-colors duration-200 ${
                         isOpen
@@ -137,9 +125,7 @@ export default function FAQ() {
         <div className="max-w-3xl mx-auto mt-6 sm:mt-7">
           <div className="bg-[#FAF9FF] dark:bg-[#111827] border border-indigo-100/90 dark:border-slate-800 rounded-2xl sm:rounded-[22px] p-5 sm:p-6 shadow-[0_2px_12px_rgba(79,70,229,0.03)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4">
-              <div className="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 text-[#4F46E5] dark:text-indigo-400 flex items-center justify-center shrink-0 shadow-xs">
-                <HelpCircle className="w-5 h-5 text-[#4F46E5] dark:text-indigo-400" strokeWidth={2.2} />
-              </div>
+              <IconTile icon={HelpCircle} tone="primary" />
               <div>
                 <h2 className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] dark:text-white leading-tight">
                   Still have a question?
@@ -166,9 +152,7 @@ export default function FAQ() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 text-center">
               {/* Highlight 1: Secure & Reliable */}
               <div className="flex flex-col items-center sm:border-r sm:border-indigo-100/80 dark:sm:border-slate-800 px-2 sm:px-4">
-                <div className="w-11 h-11 rounded-full pappa-tone-indigo flex items-center justify-center mb-3 shadow-2xs">
-                  <ShieldCheck className="w-5 h-5" strokeWidth={2.2} />
-                </div>
+                <IconTile icon={ShieldCheck} tone="primary" className="mb-3" />
                 <h3 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
                   Secure & Reliable
                 </h3>
@@ -179,9 +163,7 @@ export default function FAQ() {
 
               {/* Highlight 2: Quick to Set Up */}
               <div className="flex flex-col items-center sm:border-r sm:border-indigo-100/80 dark:sm:border-slate-800 px-2 sm:px-4">
-                <div className="w-11 h-11 rounded-full pappa-tone-mint flex items-center justify-center mb-3 shadow-2xs">
-                  <Zap className="w-5 h-5" strokeWidth={2.2} />
-                </div>
+                <IconTile icon={Zap} tone="green" className="mb-3" />
                 <h3 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
                   Quick to Set Up
                 </h3>
@@ -192,9 +174,7 @@ export default function FAQ() {
 
               {/* Highlight 3: Dedicated Support */}
               <div className="flex flex-col items-center px-2 sm:px-4">
-                <div className="w-11 h-11 rounded-full pappa-tone-peach flex items-center justify-center mb-3 shadow-2xs">
-                  <Headphones className="w-5 h-5" strokeWidth={2.2} />
-                </div>
+                <IconTile icon={Headphones} tone="orange" className="mb-3" />
                 <h3 className="text-[15px] sm:text-[15.5px] font-bold text-[#0F172A] dark:text-white mb-1">
                   Dedicated Support
                 </h3>

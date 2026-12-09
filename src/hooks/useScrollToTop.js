@@ -1,14 +1,21 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 /**
- * Automatically scrolls to top on route change,
- * or smoothly scrolls to target anchor if a hash is present.
+ * Scrolls to the top on every navigation, or smoothly to the target anchor if a hash is present.
+ *
+ * Also runs when a link to the page you're already on is clicked (e.g. Home while scrolled down
+ * on Home): each click is a new navigation with a new location key, so it scrolls back to the
+ * top too, smoothly since the page stays the same.
  */
 export function useScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const lastPath = useRef(pathname);
 
   useEffect(() => {
+    const samePage = lastPath.current === pathname;
+    lastPath.current = pathname;
+
     if (hash) {
       const id = hash.replace('#', '');
       const element = document.getElementById(id);
@@ -20,7 +27,7 @@ export function useScrollToTop() {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: 'instant',
+      behavior: samePage && window.scrollY > 0 ? 'smooth' : 'instant',
     });
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 }

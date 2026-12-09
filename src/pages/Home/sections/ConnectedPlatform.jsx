@@ -4,6 +4,7 @@ import { m, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CalendarDays, Check, GraduationCap, Pause, Play, RotateCcw, ScanFace, ShieldCheck, Users } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
+import IconTile from '../../../components/common/IconTile';
 
 /**
  * Home, section 03: "A connected school day, from arrival to pickup."
@@ -298,12 +299,11 @@ export default function ConnectedPlatform() {
                     className={`group relative mb-2 grid w-full lg:mb-0 lg:self-start grid-cols-[auto_1px_1fr] items-center gap-3 overflow-hidden rounded-[16px] border-[1.5px] bg-white px-3 py-2.5 text-left transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#5048E5]/25 sm:gap-3.5 sm:px-3.5 dark:bg-[#161B26]/90 ${last ? 'mb-0' : ''} ${on ? t.cardOn : t.card}`}
                   >
 
-                    <span className={`relative flex h-11 w-11 items-center justify-center rounded-[12px] shadow-[0_6px_14px_-10px_rgba(23,25,54,0.35)] ${t.tile}`}>
-                      <Icon className="h-[22px] w-[22px]" strokeWidth={2.1} aria-hidden="true" />
+                    <IconTile icon={Icon} tone={st.tone}>
                       <span className={`absolute -bottom-1 -right-1 flex h-[18px] w-[18px] items-center justify-center rounded-full ring-2 ring-white dark:ring-[#161B26] ${t.badge}`}>
                         <Badge className="h-2.5 w-2.5" strokeWidth={3} aria-hidden="true" />
                       </span>
-                    </span>
+                    </IconTile>
                     <span aria-hidden="true" className="relative h-8 self-center bg-[#E4E2EE] dark:bg-slate-700" />
                     <span className="relative min-w-0">
                       <span className="sr-only">Step {st.num}: </span>

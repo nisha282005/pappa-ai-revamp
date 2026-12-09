@@ -16,7 +16,7 @@ import { ArrowRight } from '../../../components/common/icons';
  *   10s    The film holds on its last frame (no loop).
  *
  * The film plays once per browser session, the copy appears, and it then holds on its last frame.
- * After it has started once, a reload or coming back from another page shows the last frame with
+ * Once the film has reached the heading (7.4s), a reload or coming back from another page shows the last frame with
  * the copy straight away (no film). A new tab or a new visit plays it again.
  *
  * The film never moves with the pointer (no tilt or parallax). Phones (under 768px) and portrait tablets get their own
@@ -122,6 +122,7 @@ export default function Hero() {
   const onTimeUpdate = (e) => {
     if (e.currentTarget.currentTime >= REVEAL_AT) {
       playedRef.current = true;
+      markPlayedThisSession(); // the copy is showing: count the film as seen
       if (!revealed) setRevealed(true);
     }
   };
@@ -186,10 +187,10 @@ export default function Hero() {
                 playsInline
                 preload="none"
                 aria-hidden="true"
-                onPlaying={markPlayedThisSession}
                 onTimeUpdate={onTimeUpdate}
                 onEnded={() => {
                   playedRef.current = true;
+                  markPlayedThisSession();
                   setRevealed(true);
                 }}
               >

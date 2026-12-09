@@ -224,8 +224,8 @@ export default function ContactHero() {
           <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
             <ul className="space-y-4">
               {DETAILS.map(({ icon: Icon, label, value, href, color }) => (
-                <li key={label} className="flex items-center gap-4">
-                  <Icon className={`h-8 w-8 shrink-0 ${color}`} aria-hidden="true" />
+                <li key={label} className="flex items-center gap-3.5">
+                  <Icon className={`h-6 w-6 shrink-0 ${color}`} aria-hidden="true" />
                   <span className="min-w-0">
                     <span className="block text-sm text-[#475569] dark:text-slate-400">{label}</span>
                     {href ? (

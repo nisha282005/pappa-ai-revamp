@@ -8,7 +8,7 @@ const COLUMNS = [
     title: 'Contact',
     lines: [
       { label: '+1 (978) 472-2177', href: 'tel:+19784722177' },
-      { label: 'admin@maitsys.com', href: 'mailto:admin@maitsys.com' },
+      { label: 'pappa.ai@maitsys.com', href: 'mailto:pappa.ai@maitsys.com' },
     ],
   },
   {

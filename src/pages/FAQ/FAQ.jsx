@@ -1,20 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  Bell,
-  ChevronDown,
-  Headphones,
-  HelpCircle,
-  Info,
-  Layers,
-  School,
-  ShieldCheck,
-  Smartphone,
-  UserCheck,
-  Users,
-  Zap,
-} from '../../components/common/icons';
+import { Bell, ChevronDown, Headphones, HelpCircle, Info, Layers, School, ShieldCheck, Smartphone, UserCheck, Users, Zap, ChevronRight } from '../../components/common/icons';
 import Container from '../../components/common/Container';
 import { FAQS } from '../../data/faq';
 import IconTile from '../../components/common/IconTile';
@@ -138,10 +124,10 @@ export default function FAQ() {
 
             <Link
               to="/contact"
-              className="group inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl pappa-cta text-white font-semibold text-[13.5px] shadow-sm hover:shadow-md transition-all active:scale-95 shrink-0 w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full pappa-cta text-white font-semibold text-[13.5px] shadow-sm hover:shadow-md transition-all active:scale-95 shrink-0 w-full sm:w-auto"
             >
               <span>Contact Support</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <ChevronRight className="w-4 h-4 pappa-cta-icon" aria-hidden="true" />
             </Link>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { m, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowRight, CalendarDays, Check, GraduationCap, Pause, Play, RotateCcw, ScanFace, ShieldCheck, Users } from '../../../components/common/icons';
+import { CalendarDays, Check, GraduationCap, Pause, Play, RotateCcw, ScanFace, ShieldCheck, Users, ChevronRight } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
 import IconTile from '../../../components/common/IconTile';
@@ -321,7 +321,7 @@ export default function ConnectedPlatform() {
               className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full pappa-cta px-6 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(80,72,229,0.8)] transition-all duration-200 hover:bg-[#4840CF] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#5048E5]/30"
             >
               Explore All Features
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              <ChevronRight className="h-4 w-4 pappa-cta-icon" aria-hidden="true" />
             </Link>
           </m.div>
           </div>

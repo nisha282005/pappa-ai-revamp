@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { m, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from '../../../components/common/icons';
+import { ChevronRight } from '../../../components/common/icons';
 
 /**
  * Home hero: the school-entrance film (3D render, 10s). Files in public/videos/hero:
@@ -270,7 +270,7 @@ export default function Hero() {
                 className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full pappa-cta px-7 text-[15px] font-bold text-white shadow-[0_14px_30px_-10px_rgba(80,72,229,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3C36AD] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#C8C5FF] sm:min-h-[50px] sm:px-8 sm:text-[16px]"
               >
                 Get Started
-                <ArrowRight className="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                <ChevronRight className="h-[18px] w-[18px] pappa-cta-icon" aria-hidden="true" />
               </button>
             </m.div>
           </div>

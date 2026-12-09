@@ -146,3 +146,18 @@ object {
 .pappa-cta:hover {
   background-image: linear-gradient(90deg, #3C36AD 0%, #5048E5 100%);
 }
+
+/* CTA icon (a ">" chevron instead of an arrow): it nudges forward on hover. */
+.pappa-cta-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pappa-cta:hover .pappa-cta-icon,
+.pappa-cta:focus-visible .pappa-cta-icon {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pappa-cta:hover .pappa-cta-icon,
+  .pappa-cta:focus-visible .pappa-cta-icon {
+    transform: none;
+  }
+}

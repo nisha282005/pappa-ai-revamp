@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Mail, Phone, MapPin, ArrowRight, CheckCircle2 } from '../../../components/common/icons';
+import { Mail, Phone, MapPin, CheckCircle2, ChevronRight } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import Badge from '../../../components/common/Badge';
 import { CONTACT_CONFIG } from '../../../data/contact';
@@ -209,10 +209,10 @@ export default function ContactHero() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="group mt-1 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl pappa-cta text-base font-semibold text-white shadow-[0_12px_24px_-10px_rgba(79,70,229,0.7)] hover:bg-[#4338CA] active:bg-[#3730A3] disabled:opacity-70 disabled:cursor-wait transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4F46E5]/30"
+                      className="group mt-1 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full pappa-cta text-base font-semibold text-white shadow-[0_12px_24px_-10px_rgba(79,70,229,0.7)] hover:bg-[#4338CA] active:bg-[#3730A3] disabled:opacity-70 disabled:cursor-wait transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4F46E5]/30"
                     >
                       {submitting ? 'Sending…' : 'Send Message'}
-                      {!submitting && <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
+                      {!submitting && <ChevronRight className="h-5 w-5 pappa-cta-icon" aria-hidden="true" />}
                     </button>
                   </form>
                 </>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { m, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from '../../../components/common/icons';
+import { ChevronRight } from '../../../components/common/icons';
 import Container from '../../../components/common/Container';
 import { TONES } from '../../../utils/tones';
 
@@ -110,7 +110,7 @@ function Moment({ m: { id, tone, tag, title, challenge, solution, alt }, last })
               transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
               className="flex h-9 w-9 rotate-90 items-center justify-center rounded-full bg-white text-[#5048E5] shadow-[0_6px_16px_-8px_rgba(79,70,229,0.6)] ring-1 ring-[#E6E3FB] sm:rotate-0 dark:bg-[#111827] dark:ring-slate-700"
             >
-              <ArrowRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </m.span>
           </span>
           <m.div

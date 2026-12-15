@@ -9,7 +9,7 @@ import IconTile from '../../../components/common/IconTile';
  * Home, section 05: "Built around your school community."
  *
  * A role-based card carousel. The active card is large and centered; the previous and next cards
- * peek out behind it. Auto-advances every 5s and pauses on hover / focus / when off-screen.
+ * peek out behind it. Slides soon after scrolling into view, then every 5s; pauses for keyboard focus / when off-screen.
  * Clicking a neighboring card (or the keyboard arrow keys) also moves it. On phones the cards are
  * product-card style: each card is as tall as its own content, with the neighbors peeking at the edges.
  *
@@ -48,7 +48,8 @@ const SLIDES = [
   },
 ];
 const N = SLIDES.length;
-const INTERVAL = 5000;
+const INTERVAL = 5000; // slides every 5s while the section is on screen
+const FIRST_SLIDE = 700; // first slide this soon after the section scrolls into view
 
 // Card geometry per breakpoint (stage width -> layout).
 function geometry(stageW) {
@@ -110,14 +111,22 @@ export default function SchoolCommunity() {
   const next = useCallback(() => go(active + 1, 1), [go, active]);
   const prev = useCallback(() => go(active - 1, -1), [go, active]);
 
-  // Auto-advance (off for reduced motion; paused on hover/focus or when scrolled out of view).
+  // Auto-advance. Each time the section scrolls into view it slides almost at once (FIRST_SLIDE),
+  // so visitors see straight away that it is a carousel; after that every 5s. Off for reduced
+  // motion; paused for keyboard focus or when scrolled out of view.
+  const justEnteredRef = useRef(false);
+  useEffect(() => {
+    if (!inView) justEnteredRef.current = true;
+  }, [inView]);
   useEffect(() => {
     if (reduceMotion || paused || !inView) return undefined;
-    const t = setInterval(() => {
+    const delay = justEnteredRef.current ? FIRST_SLIDE : INTERVAL;
+    justEnteredRef.current = false;
+    const t = setTimeout(() => {
       setDir(1);
       setActive((a) => (a + 1) % N);
-    }, INTERVAL);
-    return () => clearInterval(t);
+    }, delay);
+    return () => clearTimeout(t);
   }, [reduceMotion, paused, inView, active]);
 
   // Signed offset of card i from the active one. The hidden fourth card parks on the side we are
@@ -166,9 +175,8 @@ export default function SchoolCommunity() {
           role="region"
           aria-roledescription="carousel"
           aria-label="School community roles"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
+          // No pause on mouse hover (the cursor often rests here while scrolling); only keyboard focus pauses it.
+          onFocus={(e) => e.target.matches(':focus-visible') && setPaused(true)}
           onBlur={() => setPaused(false)}
           onKeyDown={onKey}
         >

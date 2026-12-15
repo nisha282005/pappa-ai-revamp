@@ -11,24 +11,113 @@ import StepScene from './StepScenes';
  * right. Hovering a step (or tapping / focusing it) selects it: its circle
  * fills, earlier steps show as completed and the connector line fills up to it.
  *
- * The steps also move on by themselves every 7 seconds (01 -> 04, then back to 01) while the
- * section is on screen. Choosing a step restarts the 7 seconds; pointing at the step list or
- * moving through it with the keyboard pauses it. Reduced motion: no auto-advance.
+ * Desktop (1024px+): scroll-driven. The picture stays fixed (sticky) on the left while the steps
+ * scroll past on the right; the step nearest the middle of the screen becomes the active one and
+ * the picture switches to it. Clicking a step scrolls to it.
+ *
+ * Phones and tablets: the steps move on by themselves every 7 seconds (01 -> 04, then back to 01)
+ * while the section is on screen. Choosing a step restarts the 7 seconds; pointing at the step
+ * list or moving through it with the keyboard pauses it. Reduced motion: no auto-advance.
  */
 const AUTO_ADVANCE_MS = 7000;
 const STEP_COUNT = 4;
+const TRIGGER = 0.35; // fallback switch line (35% down the screen) if the pinned picture is not measurable
+
+function useMedia(query) {
+  const [match, setMatch] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const on = () => setMatch(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, [query]);
+  return match;
+}
+
 export default function FourStepsFlow() {
   const [activeStep, setActiveStep] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+  const scrollMode = useMedia('(min-width: 1024px)');
+  const stepRefs = useRef([]);
+  const pinRef = useRef(null);
+
+  // Scroll positions at which each step becomes active (desktop). The picture stays fixed on
+  // screen and the steps scroll past it: each step switches when its title reaches the middle of
+  // the fixed picture. If the picture would stop being pinned (or the page would end) before the
+  // last title gets there, the switch points are squeezed into the scroll that is left, so every
+  // step gets its turn while the picture is still fixed and fully on screen.
+  const switchPoints = () => {
+    const pin = pinRef.current;
+    const pinTop = pin ? parseFloat(getComputedStyle(pin).top) || 0 : 0;
+    const line = pin ? pinTop + pin.offsetHeight / 2 : window.innerHeight * TRIGGER;
+    const at = stepRefs.current.map((el) => el.querySelector('button').getBoundingClientRect().top + window.scrollY - line);
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    let end = maxScroll;
+    if (pin) {
+      const gridBottom = pin.parentElement.getBoundingClientRect().bottom + window.scrollY;
+      end = Math.min(end, gridBottom - pinTop - pin.offsetHeight);
+    }
+    const span = at[at.length - 1] - at[0];
+    const room = end - 8 - at[0];
+    const k = span > 0 && room < span ? Math.max(room, 0) / span : 1;
+    return at.map((y) => at[0] + (y - at[0]) * k);
+  };
+
+  // Desktop: the active step is the last one whose title has scrolled past its switch point
+  // (see switchPoints); step 1 until then.
+  useEffect(() => {
+    if (!scrollMode) return undefined;
+    let raf = 0;
+    // The picture may never be taller than the space it gets at the very bottom of the page
+    // (between the header and whatever follows the section, e.g. the footer), so it is not cut
+    // off under the header when the page is scrolled all the way down.
+    const fitPicture = () => {
+      const pin = pinRef.current;
+      if (!pin) return;
+      const pinTop = parseFloat(getComputedStyle(pin).top) || 0;
+      const gridBottom = pin.parentElement.getBoundingClientRect().bottom + window.scrollY;
+      const below = document.documentElement.scrollHeight - gridBottom;
+      const max = Math.max(240, Math.floor(window.innerHeight - pinTop - below - 8));
+      if (pin.style.getPropertyValue('--pic-max-h') !== `${max}px`) pin.style.setProperty('--pic-max-h', `${max}px`);
+    };
+    const update = () => {
+      raf = 0;
+      fitPicture();
+      let next = 0;
+      switchPoints().forEach((y, i) => {
+        if (window.scrollY >= y) next = i;
+      });
+      setActiveStep(next);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [scrollMode]);
+
+  const chooseStep = (index) => {
+    if (scrollMode) {
+      const top = switchPoints()[index];
+      if (top !== undefined) window.scrollTo({ top: top + 2, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+    }
+    setActiveStep(index);
+  };
 
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { amount: 0.3 });
   const [paused, setPaused] = useState(false);
   useEffect(() => {
-    if (shouldReduceMotion || paused || !inView) return undefined;
+    if (scrollMode || shouldReduceMotion || paused || !inView) return undefined;
     const t = setTimeout(() => setActiveStep((prev) => (prev + 1) % STEP_COUNT), AUTO_ADVANCE_MS);
     return () => clearTimeout(t);
-  }, [activeStep, paused, inView, shouldReduceMotion]);
+  }, [activeStep, paused, inView, shouldReduceMotion, scrollMode]);
 
   const steps = [
     {
@@ -71,7 +160,7 @@ export default function FourStepsFlow() {
       ref={sectionRef}
       id="how-it-works-steps"
       aria-labelledby="how-it-works-heading"
-      className="pappa-hero-after-spacer relative w-full bg-white dark:bg-[#0B0F19] font-sans pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-14 overflow-hidden select-none transition-colors duration-200"
+      className="pappa-hero-after-spacer relative w-full bg-white dark:bg-[#0B0F19] font-sans pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-0 overflow-x-clip select-none transition-colors duration-200"
     >
       <Container>
         {/* =========================================================================
@@ -97,11 +186,11 @@ export default function FourStepsFlow() {
         {/* =========================================================================
             TWO-COLUMN INTERACTIVE LAYOUT (50% Left Visual + 50% Right Timeline)
             ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-12 items-center lg:items-start">
           {/* ---------------------------------------------------------------------
               LEFT COLUMN: STEP PICTURE
               --------------------------------------------------------------------- */}
-          <div className="lg:col-span-6 relative order-1">
+          <div ref={pinRef} className="lg:col-span-6 relative order-1 lg:sticky lg:top-24">
             <div className="relative w-full">
               {/* Soft ambient lavender glow behind the picture */}
               <div
@@ -116,7 +205,7 @@ export default function FourStepsFlow() {
               {/* Motion graphic for the selected step (see StepScenes). No frame or border,
                   soft drop shadow. The box keeps a fixed 3:2 ratio so the layout doesn't jump
                   between steps; switching steps crossfades between scenes. */}
-              <div className="relative flex w-full aspect-[3/2] items-center justify-center">
+              <div className="relative mx-auto flex w-full lg:w-[min(100%,calc((100vh-136px)*1.5),calc(var(--pic-max-h,9999px)*1.5))] aspect-[3/2] items-center justify-center">
                 <AnimatePresence mode="wait">
                   <m.div
                     key={activeStep}
@@ -139,7 +228,10 @@ export default function FourStepsFlow() {
               next circle, so the line always runs exactly through the circle centers.
               Hovering a step fills its circle; earlier steps show as completed.
               --------------------------------------------------------------------- */}
-          <div className="lg:col-span-6 order-2">
+          {/* Desktop: the steps are spread out to fill the height beside the fixed picture. A little room
+              under the last step (beside the picture's lower half) keeps the picture fixed until step 4
+              lines up with its middle, so it is never cut off under the header while step 4 is read. */}
+          <div className="lg:col-span-6 order-2 lg:pb-[calc(max(0px,min(50vh-68px,210px)-80px)+56px)]">
             <ol
               className="relative"
               onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
@@ -153,12 +245,17 @@ export default function FourStepsFlow() {
                 const isLast = index === steps.length - 1;
 
                 return (
-                  <li key={step.number} className={`relative ${isLast ? '' : 'pb-7 sm:pb-8'}`}>
+                  <li
+                    key={step.number}
+                    ref={(el) => (stepRefs.current[index] = el)}
+                    data-step={index}
+                    className={`relative ${isLast ? '' : 'pb-7 sm:pb-8 lg:min-h-[max(28vh,210px)]'} lg:pb-0 lg:pt-[2vh]`}
+                  >
                     {/* Connector to the next step (centered under the 40px circle) */}
                     {!isLast && (
                       <span
                         aria-hidden="true"
-                        className="absolute left-[19px] top-11 bottom-1 w-0.5 overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-slate-800"
+                        className="absolute left-[19px] top-11 bottom-1 lg:top-[calc(2vh+44px)] lg:bottom-[calc(4px-2vh)] w-0.5 overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-slate-800"
                       >
                         <span
                           className={`block w-full origin-top bg-[#4F46E5] dark:bg-indigo-500 transition-transform duration-500 ease-out ${
@@ -171,11 +268,11 @@ export default function FourStepsFlow() {
 
                     <button
                       type="button"
-                      // Hover selects the step on desktop; click/tap and keyboard focus
-                      // do the same on touch screens and for keyboard users.
-                      onMouseEnter={() => setActiveStep(index)}
-                      onFocus={() => setActiveStep(index)}
-                      onClick={() => setActiveStep(index)}
+                      // Desktop follows the scroll (click scrolls to the step); on smaller
+                      // screens hover, tap and keyboard focus select the step.
+                      onMouseEnter={() => !scrollMode && setActiveStep(index)}
+                      onFocus={() => !scrollMode && setActiveStep(index)}
+                      onClick={() => chooseStep(index)}
                       aria-current={isActive ? 'step' : undefined}
                       className="group flex w-full items-start gap-4 sm:gap-5 text-left rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#0B0F19]"
                     >

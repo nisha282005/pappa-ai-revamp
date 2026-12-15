@@ -28,3 +28,6 @@ scratch/
 
 # Local backup of removed unused assets (also recoverable from Git history)
 asset-backup/
+
+# Netlify local state
+.netlify/

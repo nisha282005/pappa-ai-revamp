@@ -2,9 +2,9 @@
 
 Used by `src/pages/Home/sections/Hero.jsx`:
 
-- `hero-film-1080.webm` / `.mp4`: 1920x1080, 9.1s. Desktop and landscape tablets.
-- `hero-film-916.webm` / `.mp4`: 1080x1920, 9.1s. Phones and portrait tablets.
-- `hero-film-*-first.webp` / `-last.webp`: posters (first frame while loading, last frame for
+- `hero-gate-1080.webm` / `.mp4`: 1920x1080, 9.1s. Desktop and landscape tablets.
+- `hero-gate-916.webm` / `.mp4`: 1080x1920, 9.1s. Phones and portrait tablets.
+- `hero-gate-*-first.webp` / `-last.webp`: posters (first frame while loading, last frame for
   reduced motion or after the film has played).
 
 Both films are the 10s renders sped up 1.1x (26.4fps, every frame kept), no audio.

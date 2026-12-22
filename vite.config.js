@@ -67,7 +67,7 @@ function preloadAboveTheFold() {
           `<script>(function(){var p=location.pathname.replace(/\\/+$/,'')||'/';if(p!=='/')return;` +
           `var n=matchMedia('(max-width: 767px), (orientation: portrait) and (max-width: 1199px)').matches,s=matchMedia('(prefers-reduced-motion: reduce)').matches;` +
           `var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';` +
-          `l.href='/videos/hero/hero-film-'+(n?'916-':'1080-')+(s?'last':'first')+'.webp';document.head.appendChild(l);})();</script>`;
+          `l.href='/videos/hero/hero-gate-'+(n?'916-':'1080-')+(s?'last':'first')+'.webp';document.head.appendChild(l);})();</script>`;
         return html.replace('</head>', `  ${fonts.join('\n  ')}\n  ${heroPreload}\n</head>`);
       },
     },

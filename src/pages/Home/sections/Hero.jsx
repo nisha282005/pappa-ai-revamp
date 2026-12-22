@@ -6,7 +6,7 @@ import { ChevronRight } from '../../../components/common/icons';
  * Home hero: the school-entrance film (3D render, sped up 1.1x to 9.1s, 26.4fps so no frame is
  * dropped). Files in public/videos/hero:
  *   hero-gate-1080.webm (VP9, 1920x1080) with hero-gate-1080.mp4 (H.264) as the fallback;
- *   hero-gate2-916.webm / .mp4 (1080x1920, its own vertical render of the same scene) for phones and portrait tablets.
+ *   hero-gate3-916.webm / .mp4 (1080x1920, its own vertical render of the same scene) for phones and portrait tablets.
  * Loading: the poster (first frame) paints first; the film itself is only fetched once the page
  * has finished loading (or after 3s at most), so it never competes with the page's own code.
  *
@@ -21,7 +21,7 @@ import { ChevronRight } from '../../../components/common/icons';
  * the copy straight away (no film). A new tab or a new visit plays it again.
  *
  * The film never moves with the pointer (no tilt or parallax). Phones (under 768px) and portrait tablets get their own
- * vertical film (hero-gate2-916), filling the screen. The film is shown sharp: no blur or zoom on top of it.
+ * vertical film (hero-gate3-916), filling the screen. The film is shown sharp: no blur or zoom on top of it.
  * Earlier films are backed up outside the repo.
  * Reduced motion (or blocked autoplay): the final frame with the copy, no playback.
  * Earlier versions kept: HeroClassic.jsx, Hero3D.jsx; the image-layer gate story is in git history.
@@ -170,7 +170,7 @@ export default function Hero() {
           <div className="h-full w-full">
             {still ? (
               <img
-                src={`${SRC}${narrow ? 'hero-gate2-916-last.webp' : 'hero-gate-1080-last.webp'}`}
+                src={`${SRC}${narrow ? 'hero-gate3-916-last.webp' : 'hero-gate-1080-last.webp'}`}
                 alt=""
                 draggable="false"
                 fetchPriority="high"
@@ -183,7 +183,7 @@ export default function Hero() {
                 ref={videoRef}
                 className={`h-full w-full object-cover ${narrow ? 'object-center' : 'object-[50%_60%]'}`}
                 style={{ width: '100%', height: '100%' }}
-                poster={`${SRC}${narrow ? 'hero-gate2-916-first.webp' : 'hero-gate-1080-first.webp'}`}
+                poster={`${SRC}${narrow ? 'hero-gate3-916-first.webp' : 'hero-gate-1080-first.webp'}`}
                 muted
                 playsInline
                 preload="none"
@@ -195,8 +195,8 @@ export default function Hero() {
                   setRevealed(true);
                 }}
               >
-                <source src={`${SRC}${narrow ? 'hero-gate2-916.webm' : 'hero-gate-1080.webm'}`} type="video/webm; codecs=vp9" />
-                <source src={`${SRC}${narrow ? 'hero-gate2-916.mp4' : 'hero-gate-1080.mp4'}`} type="video/mp4" />
+                <source src={`${SRC}${narrow ? 'hero-gate3-916.webm' : 'hero-gate-1080.webm'}`} type="video/webm; codecs=vp9" />
+                <source src={`${SRC}${narrow ? 'hero-gate3-916.mp4' : 'hero-gate-1080.mp4'}`} type="video/mp4" />
               </video>
             )}
           </div>

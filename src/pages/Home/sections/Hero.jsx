@@ -3,20 +3,21 @@ import { m, useReducedMotion } from 'framer-motion';
 import { ChevronRight } from '../../../components/common/icons';
 
 /**
- * Home hero: the school-entrance film (3D render, 10s). Files in public/videos/hero:
+ * Home hero: the school-entrance film (3D render, sped up 1.1x to 9.1s, 26.4fps so no frame is
+ * dropped). Files in public/videos/hero:
  *   hero-film-1080.webm (VP9, 1920x1080) with hero-film-1080.mp4 (H.264) as the fallback;
- *   hero-film-916.webm / .mp4 (720x1280) for phones and portrait tablets.
+ *   hero-film-916.webm / .mp4 (1080x1920, its own vertical render of the same scene) for phones and portrait tablets.
  * Loading: the poster (first frame) paints first; the film itself is only fetched once the page
  * has finished loading (or after 3s at most), so it never competes with the page's own code.
  *
- *   0s     The closed gate; the camera slowly pushes in.
- *   ~3s    The gate opens and the school community walks toward the viewer.
- *   7.4s   They reach the front: a light blur and tint settle over the film, and
+ *   0s     The closed gate.
+ *   ~1.5s  The gate opens and the school community walks toward the viewer.
+ *   6.7s   They reach the front: a light blur and tint settle over the film, and
  *          "One Connected Platform" with Get Started appears on top.
- *   10s    The film holds on its last frame (no loop).
+ *   9.1s   The film holds on its last frame (no loop).
  *
  * The film plays once per browser session, the copy appears, and it then holds on its last frame.
- * Once the film has reached the heading (7.4s), a reload or coming back from another page shows the last frame with
+ * Once the film has reached the heading (6.7s), a reload or coming back from another page shows the last frame with
  * the copy straight away (no film). A new tab or a new visit plays it again.
  *
  * The film never moves with the pointer (no tilt or parallax). Phones (under 768px) and portrait tablets get their own
@@ -27,7 +28,7 @@ import { ChevronRight } from '../../../components/common/icons';
  */
 
 const SRC = '/videos/hero/';
-const REVEAL_AT = 7.4; // seconds into the film
+const REVEAL_AT = 6.7; // seconds into the film
 const EASE = [0.22, 1, 0.36, 1];
 
 function scrollToNext() {
